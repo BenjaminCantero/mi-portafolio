@@ -1,0 +1,127 @@
+.hero { overflow: clip; background: var(--sky); }
+.hero > .container { padding-top: clamp(20px, 3.5vw, 44px); }
+
+.hero-name {
+  margin-left: -0.05em;
+  font-size: clamp(2.875rem, 8.1vw, 6.7rem);
+  font-weight: 850;
+  font-stretch: 125%;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.hero-row { display: grid; gap: 24px; margin-top: 20px; }
+.hero-lead { max-width: 56ch; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+/* Cartel de "abierto" colgado junto al botón */
+.open-sign { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.open-sign::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--lamp);
+}
+
+@media (min-width: 900px) {
+  .hero-row { grid-template-columns: 1fr auto; align-items: center; }
+}
+
+.street { position: relative; margin-top: clamp(28px, 4vw, 48px); }
+.street::after { /* vereda */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--curb);
+  background: var(--pave);
+}
+.street { --curb: 58px; }
+.hills { position: absolute; left: 0; bottom: var(--curb); width: 100%; height: 78%; }
+.hill-far { fill: var(--hill-far); }
+.hill-near { fill: var(--hill-near); }
+.snow { fill: #f4f9fa; }
+[data-theme="noche"] .snow { fill: #5f7f92; }
+
+.street ul {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1560px;
+  margin-inline: auto;
+}
+.plot { display: block; color: #fff; text-decoration: none; }
+.plot-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--curb);
+  padding-inline: 3px;
+  background: var(--pave);
+  color: #fff;
+  font-size: 0.875rem;
+  font-stretch: 78%;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+}
+[data-theme="dia"] .plot-name, [data-theme="dia"] .street { --pave: #4f6069; }
+.plot:hover .plot-name, .plot:focus-visible .plot-name { text-decoration: underline; text-underline-offset: 0.2em; }
+.plot:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.plot:focus-visible .plot-name { background: var(--lamp); color: #14262f; }
+
+/* La segunda cuadra en móvil se separa con el cielo de la calle */
+@media (max-width: 899px) {
+  .street li:nth-child(n + 5) { padding-top: 12px; }
+  .hills { height: 36%; }
+}
+@media (min-width: 900px) {
+  .street ul { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .plot-name { font-size: 1rem; font-stretch: 90%; }
+}
+
+/* Fachadas */
+.facade { display: block; width: 100%; height: auto; overflow: visible; }
+.facade, .front {
+  --paint: var(--wall);
+  --shade: color-mix(in oklab, var(--wall) 58%, #0d2029);
+  --letters: var(--sign);
+}
+[data-theme="noche"] :is(.facade, .front) {
+  --paint: color-mix(in oklab, var(--wall) 42%, #0a1622);
+  --shade: color-mix(in oklab, var(--wall) 18%, #08121b);
+}
+[data-theme="noche"] :is(.facade-totalkids, .front-totalkids) { --letters: #ffeec2; }
+[data-theme="noche"] :is(.facade-barberiaapp, .front-barberiaapp) { --letters: #ffffff; }
+
+.f-wall, .f-board { fill: var(--paint); }
+.f-board { stroke: var(--shade); stroke-width: 2; }
+.f-dark { fill: var(--shade); }
+.f-sign { fill: var(--letters); }
+.f-lit { fill: var(--lit); transition: fill 0.35s calc(var(--i, 0) * 70ms); }
+.f-line { fill: none; stroke: var(--shade); stroke-width: 1.5; opacity: 0.45; }
+.f-frame, .f-goods, .f-outline { fill: none; stroke: var(--shade); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.f-goods { stroke: #14262f; }
+.f-crate { fill: #c9975a; }
+.f-letters { fill: var(--letters); font-size: 23px; letter-spacing: -0.01em; }
+.f-stripe-a { fill: var(--shade); }
+.f-stripe-b { fill: #f3f6f5; }
+[data-theme="noche"] .f-stripe-b { fill: #b9c4c9; }
+.facade-drones .f-drone { transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.facade-drones .f-drone :is(.f-frame) { stroke: var(--ink); }
+
+/* Quien pasa por delante enciende la vitrina */
+:is(.plot:hover, .plot:focus-visible) .f-lit { fill: var(--lamp); transition-delay: 0s; }
+:is(.plot:hover, .plot:focus-visible) .f-drone { transform: translate(14px, -16px); }
+
+/* Entrada: los toldos se abren de izquierda a derecha, una sola vez */
+.f-awning {
+  transform-origin: 0 228px;
+  animation: abrir 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) calc(200ms + var(--i, 0) * 90ms) backwards;
+}
+@keyframes abrir { from { transform: scaleY(0); } }
+
+@media (max-width: 350px) {
+  .plot-name { font-size: 0.8125rem; font-stretch: 68%; }
+}
