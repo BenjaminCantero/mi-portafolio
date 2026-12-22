@@ -1,16 +1,31 @@
-# React + Vite
+# Portafolio de Benjamín Cantero
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio de una página hecho con React 19 y Vite. La portada es una calle: cada proyecto es un local con su fachada, su letrero y su vitrina, y la calle entera se puede ver de día o de noche.
 
-Currently, two official plugins are available:
+## Comandos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # desarrollo
+npm run lint
+npm run build    # genera dist/
+npm run preview  # sirve dist/
+```
 
-## React Compiler
+## Dónde está cada cosa
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+| Qué | Dónde |
+| --- | --- |
+| Textos, enlaces, colores y capturas de los proyectos | `src/data/projects.js` |
+| Certificados | `src/data/certifications.js` y `public/certificados/` |
+| Dibujo de las fachadas | `src/components/Facade.jsx` |
+| Frontis, vitrina y ficha de cada proyecto | `src/components/Shop.jsx` y `ShopWindow.jsx` |
+| Colores de día y de noche | `src/styles/base.css` |
+| Cabeceras y CSP | `vercel.json` |
 
-## Expanding the ESLint configuration
+## Agregar un proyecto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Suma un objeto en `src/data/projects.js`. `rubro` es el texto del letrero; `wall` y `sign` son la pintura de la fachada y de las letras (contraste mínimo 4,5:1).
+2. Dibuja la parte alta de la fachada en `uppers` y lo que hay en la vitrina en `goods`, dentro de `Facade.jsx`, con el mismo `id`.
+3. Si hay capturas, guárdalas en `src/assets/capturas/` en AVIF y WebP. Si no, usa `small: true` o crea un dibujo en `ShopWindow.jsx`.
+4. La calle tiene ocho columnas en escritorio y cuatro en móvil: ajústalas en `src/styles/street.css`.
