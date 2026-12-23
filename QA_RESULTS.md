@@ -16,21 +16,21 @@ Las pruebas finales usaron el build de producción y las cabeceras de `vercel.js
 | Enlaces | Todas las anclas tienen destino. Los seis PDF y los demás enlaces consultados respondieron 200, salvo LinkedIn (999). Se excluyó totalkids.cl de las solicitudes. |
 | Red móvil simulada antes del cambio de capturas | LCP 2,18 s y CLS inferior a 0,001 en una ejecución a 1,6 Mb/s con CPU 4× más lenta, sin compresión |
 
-## Nuevas imágenes de Totalkids
+## Nuevas imágenes de Totalkids y FullFragance
 
-Se usaron únicamente las dos capturas aportadas por el dueño, sin visitar la tienda. El recorte de escritorio excluye el navegador y el escritorio. El móvil conserva 405 px útiles de ancho tras quitar el borde, por lo que la variante grande usa ese ancho en lugar de ampliar la imagen a 640 px.
+Las cuatro imágenes provienen de las capturas originales del dueño. Se trabajó con copias locales, sin visitar las tiendas ni retocar el contenido. Los recortes excluyen las barras del navegador y del escritorio, el borde móvil y las insignias de Netlify de FullFragance. Los móviles tienen 405 px útiles de ancho, por lo que se evitó ampliarlos a 640 px.
 
-- Chromium en PC, tablet y móvil, en claro y oscuro. La miniatura y ambas vistas del caso cargaron sin errores de consola, deformación ni desbordamiento. Se comprobó el encuadre del titular y de la ilustración, además de la portada para redes.
-- Se verificó la decodificación en AVIF y WebP a densidades 1× y 3×. Las variantes de escritorio miden 800 × 459 y 1600 × 917 px. Las de móvil miden 320 × 640 y 405 × 810 px.
+- Se revisaron las miniaturas, las dos vistas de cada caso y la [imagen para redes](public/og-cover.png). En PC, tablet y móvil, los titulares e ilustraciones quedan dentro del encuadre. Las imágenes oscuras de FullFragance se distinguen del fondo en ambos temas.
+- Chromium cargó los dos casos sin errores de consola, deformación ni desbordamiento. Se comprobó la decodificación en AVIF y WebP a densidades 1× y 3×. Las versiones de escritorio miden 800 × 459 y 1600 × 917 px. Las de móvil miden 320 × 640 y 405 × 810 px en Totalkids, y 320 × 624 y 405 × 790 px en FullFragance.
 - Pasaron lint y build. Se repitieron las comprobaciones de ancho, navegación y movimiento reducido. Los resultados de axe y enlaces de la tabla corresponden a la revisión anterior.
 
 ## Capturas del build
 
-| Vista | Portada | Totalkids | Página completa |
-| --- | --- | --- | --- |
-| PC claro | [Ver](docs/capturas/portada-pc.webp) | [Ver](docs/capturas/totalkids-pc.webp) | [Ver](docs/capturas/completa-pc.webp) |
-| PC oscuro | [Ver](docs/capturas/portada-pc-oscuro.webp) | [Ver](docs/capturas/totalkids-pc-oscuro.webp) | [Ver](docs/capturas/completa-pc-oscuro.webp) |
-| Móvil claro | [Ver](docs/capturas/portada-movil.webp) | [Ver](docs/capturas/totalkids-movil.webp) | [Ver](docs/capturas/completa-movil.webp) |
-| Móvil oscuro | [Ver](docs/capturas/portada-movil-oscuro.webp) | [Ver](docs/capturas/totalkids-movil-oscuro.webp) | [Ver](docs/capturas/completa-movil-oscuro.webp) |
-| Tablet claro | [Ver](docs/capturas/portada-tablet.webp) | [Ver](docs/capturas/totalkids-tablet.webp) | [Ver](docs/capturas/completa-tablet.webp) |
-| Tablet oscuro | [Ver](docs/capturas/portada-tablet-oscuro.webp) | [Ver](docs/capturas/totalkids-tablet-oscuro.webp) | [Ver](docs/capturas/completa-tablet-oscuro.webp) |
+| Vista | Portada | Totalkids | FullFragance | Página completa |
+| --- | --- | --- | --- | --- |
+| PC claro | [Ver](docs/capturas/portada-pc.webp) | [Ver](docs/capturas/totalkids-pc.webp) | [Ver](docs/capturas/fullfragance-pc.webp) | [Ver](docs/capturas/completa-pc.webp) |
+| PC oscuro | [Ver](docs/capturas/portada-pc-oscuro.webp) | [Ver](docs/capturas/totalkids-pc-oscuro.webp) | [Ver](docs/capturas/fullfragance-pc-oscuro.webp) | [Ver](docs/capturas/completa-pc-oscuro.webp) |
+| Tablet claro | [Ver](docs/capturas/portada-tablet.webp) | [Ver](docs/capturas/totalkids-tablet.webp) | [Ver](docs/capturas/fullfragance-tablet.webp) | [Ver](docs/capturas/completa-tablet.webp) |
+| Tablet oscuro | [Ver](docs/capturas/portada-tablet-oscuro.webp) | [Ver](docs/capturas/totalkids-tablet-oscuro.webp) | [Ver](docs/capturas/fullfragance-tablet-oscuro.webp) | [Ver](docs/capturas/completa-tablet-oscuro.webp) |
+| Móvil claro | [Ver](docs/capturas/portada-movil.webp) | [Ver](docs/capturas/totalkids-movil.webp) | [Ver](docs/capturas/fullfragance-movil.webp) | [Ver](docs/capturas/completa-movil.webp) |
+| Móvil oscuro | [Ver](docs/capturas/portada-movil-oscuro.webp) | [Ver](docs/capturas/totalkids-movil-oscuro.webp) | [Ver](docs/capturas/fullfragance-movil-oscuro.webp) | [Ver](docs/capturas/completa-movil-oscuro.webp) |
