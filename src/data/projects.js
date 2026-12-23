@@ -8,14 +8,14 @@ import tkMovil320Avif from "../assets/capturas/totalkids-movil-320.avif";
 import tkMovil320Webp from "../assets/capturas/totalkids-movil-320.webp";
 import tkMovil405Avif from "../assets/capturas/totalkids-movil-405.avif";
 import tkMovil405Webp from "../assets/capturas/totalkids-movil-405.webp";
-import ffEscritorio800Avif from "../assets/capturas/fullfragance-catalogo-800.avif";
-import ffEscritorio800Webp from "../assets/capturas/fullfragance-catalogo-800.webp";
-import ffEscritorio1600Avif from "../assets/capturas/fullfragance-catalogo-1600.avif";
-import ffEscritorio1600Webp from "../assets/capturas/fullfragance-catalogo-1600.webp";
+import ffEscritorio800Avif from "../assets/capturas/fullfragance-portada-800.avif";
+import ffEscritorio800Webp from "../assets/capturas/fullfragance-portada-800.webp";
+import ffEscritorio1600Avif from "../assets/capturas/fullfragance-portada-1600.avif";
+import ffEscritorio1600Webp from "../assets/capturas/fullfragance-portada-1600.webp";
 import ffMovil320Avif from "../assets/capturas/fullfragance-movil-320.avif";
 import ffMovil320Webp from "../assets/capturas/fullfragance-movil-320.webp";
-import ffMovil640Avif from "../assets/capturas/fullfragance-movil-640.avif";
-import ffMovil640Webp from "../assets/capturas/fullfragance-movil-640.webp";
+import ffMovil405Avif from "../assets/capturas/fullfragance-movil-405.avif";
+import ffMovil405Webp from "../assets/capturas/fullfragance-movil-405.webp";
 import barberia800Avif from "../assets/capturas/barberia-portada-800.avif";
 import barberia800Webp from "../assets/capturas/barberia-portada-800.webp";
 import barberia1600Avif from "../assets/capturas/barberia-portada-1600.avif";
@@ -95,7 +95,7 @@ export const live = [
       { href: "https://github.com/Juan-Valdebenito/FullFragance", label: "Ver código" },
     ],
     desktop: {
-      alt: "Catálogo de fullfragance.cl con filtros y perfumes disponibles en varias tiendas",
+      alt: "Portada de FullFragance con el titular «Compara perfumes originales en las tiendas de Chile» y la ilustración de un frasco de perfume",
       width: 1600,
       height: 917,
       sizes: FULL,
@@ -104,12 +104,12 @@ export const live = [
       src: ffEscritorio800Webp,
     },
     phone: {
-      alt: "El catálogo en el teléfono, con el precio de cada perfume en tres tiendas",
-      width: 640,
-      height: 1280,
+      alt: "Portada móvil de FullFragance con el buscador, el botón «Abrir comparador» y un frasco de perfume",
+      width: 405,
+      height: 790,
       sizes: PHONE,
-      avif: `${ffMovil320Avif} 320w, ${ffMovil640Avif} 640w`,
-      webp: `${ffMovil320Webp} 320w, ${ffMovil640Webp} 640w`,
+      avif: `${ffMovil320Avif} 320w, ${ffMovil405Avif} 405w`,
+      webp: `${ffMovil320Webp} 320w, ${ffMovil405Webp} 405w`,
       src: ffMovil320Webp,
     },
     features: [
