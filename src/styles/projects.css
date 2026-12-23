@@ -1,0 +1,66 @@
+/* Captura: siempre sobre fondo neutro, con un filete del color del proyecto */
+.stage { border-top: 3px solid var(--accent-project); background: var(--stage); padding: clamp(16px, 4vw, 56px) clamp(16px, 4vw, 56px) 0; overflow: hidden; }
+.stage picture { display: block; overflow: hidden; background: #fff; }
+.stage img { width: 100%; }
+.screen { border: 1px solid var(--bezel); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.handset { border: clamp(2px, 0.35vw, 5px) solid var(--bezel); border-bottom: 0; border-radius: clamp(10px, 1.5vw, 20px) clamp(10px, 1.5vw, 20px) 0 0; }
+
+.stage-duo { display: grid; grid-template-columns: minmax(0, 1fr) 20%; gap: clamp(10px, 3vw, 44px); align-items: end; }
+
+/* Casos de estudio */
+.section-first { padding-top: clamp(44px, 5vw, 76px); }
+.case { display: grid; gap: 24px; border-top: 1px solid var(--line); padding-top: clamp(24px, 3vw, 44px); margin-top: clamp(48px, 6vw, 88px); }
+h2 + .case { margin-top: 24px; }
+.case h3 { font-size: clamp(1.6rem, 2.5vw, 2.125rem); letter-spacing: -0.03em; }
+.case .stage { align-self: start; padding: clamp(14px, 2.4vw, 32px) clamp(12px, 2.4vw, 32px) 0; gap: clamp(8px, 1.7vw, 24px); }
+.kind, .credit { color: var(--ink-2); font-size: var(--fs-s); }
+.kind { margin-top: 4px; }
+.case-lead-text { margin-top: 18px; max-width: 60ch; }
+.contribution { margin-top: 12px; max-width: 60ch; font-weight: 520; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 10px; }
+.project-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.features { display: grid; gap: 14px 32px; font-size: 1rem; line-height: 1.5; }
+.features dt { font-weight: 600; }
+.features dd { color: var(--ink-2); max-width: 62ch; }
+.stack { display: flex; flex-wrap: wrap; margin-top: 20px; color: var(--ink-2); font-size: var(--fs-s); }
+.stack li:not(:last-child)::after { content: ","; margin-right: 0.35em; }
+@media (min-width: 700px) {
+  .case .features { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .case-detail { grid-column: 1 / -1; }
+}
+@media (min-width: 960px) {
+  .case { grid-template-columns: 57% 1fr; gap: 36px 4%; align-items: center; }
+  .case .stage { align-self: center; }
+}
+
+/* Otros proyectos */
+.row { display: grid; gap: 8px 4%; padding-block: 26px; border-top: 1px solid var(--line); }
+h2 + .row { margin-top: 24px; }
+.row h3 { font-size: 1.375rem; }
+.row h3::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 10px; background: var(--accent-project); }
+.row .kind { margin-top: 2px; }
+.row-body > p { max-width: 62ch; }
+.row .credit { margin-top: 6px; }
+.row .stack { margin-top: 10px; }
+.row-body { display: flex; flex-wrap: wrap; align-content: start; gap: 0 24px; }
+.row-body > :is(p:not(.project-links), .stack, details[open]) { flex-basis: 100%; }
+.row .project-links { margin-top: 10px; }
+.stage-phones { --gap: clamp(12px, 1.8vw, 24px); display: flex; justify-content: center; gap: var(--gap); margin-top: 8px; padding: 18px 16px 0; }
+.stage-phones .handset { width: calc((100% - 2 * var(--gap)) / 3); max-width: 128px; max-height: clamp(158px, 24vw, 222px); border-width: 3px 3px 0; border-radius: 14px 14px 0 0; }
+.stage-tablets .handset { width: calc((100% - var(--gap)) / 2); max-width: 178px; border-radius: 8px 8px 0 0; }
+
+details { margin-top: 10px; }
+summary { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; color: var(--accent); font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform var(--quick); }
+details[open] summary::before { transform: translateY(2px) rotate(225deg); }
+summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+details .features { padding-block: 10px 6px; }
+
+@media (min-width: 760px) {
+  details .features { grid-template-columns: 1fr 1fr; }
+  .row { grid-template-columns: 32% 1fr; padding-block: 36px; }
+  .row-app { grid-template-columns: 48% 48%; grid-template-rows: auto 1fr; }
+  .stage-phones { grid-area: 1 / 2 / 3 / 3; align-self: start; margin-top: 0; }
+  .row-app .row-body { grid-column: 1; }
+}

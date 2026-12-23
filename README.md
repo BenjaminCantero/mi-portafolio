@@ -1,16 +1,30 @@
-# React + Vite
+# Portafolio de Benjamín Cantero
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio de una página hecho con React 19 y Vite. Presenta los proyectos en producción como casos de estudio y resume los demás en un listado. Tiene modo claro y oscuro.
 
-Currently, two official plugins are available:
+## Comandos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # desarrollo
+npm run lint
+npm run build    # genera dist/
+npm run preview  # sirve dist/
+```
 
-## React Compiler
+## Dónde está cada cosa
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+| Qué | Dónde |
+| --- | --- |
+| Textos, enlaces, colores y capturas de los proyectos | `src/data/projects.js` |
+| Certificados | `src/data/certifications.js` y `public/certificados/` |
+| Caso de estudio | `src/components/CaseStudy.jsx` |
+| Fila de «Otros proyectos» | `src/components/ProjectRow.jsx` |
+| Colores, tipografía y espacios | `src/styles/base.css` |
+| Cabeceras y CSP | `vercel.json` |
 
-## Expanding the ESLint configuration
+## Agregar un proyecto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Suma un objeto en `src/data/projects.js`: en `live` si tiene sitio publicado, o en `others` si va resumido.
+2. `color` es el acento del proyecto. Se usa en el filete de la captura o en la marca del listado, nunca detrás de texto.
+3. Guarda las capturas en `src/assets/capturas/`, en AVIF y WebP. Las de escritorio van a 800 y 1600 px de ancho; las de móvil, a 320 y 640 px. En `live`, incluye una captura de escritorio para el índice y un texto `contribution` con el aporte personal. En `others`, `phones` lleva capturas de teléfono a 390 px; con `tablet: true` son de tablet, a 640 px. Recorta antes la barra de estado y la de navegación.

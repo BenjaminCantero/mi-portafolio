@@ -1,88 +1,77 @@
-# QA Results Report - Static Portfolio Vite+React
+# Verificación del portafolio · 22 de diciembre de 2026
 
-## Build & Lint (Item A)
-| Item | Result | Notes |
-|------|--------|-------|
-| A1: `npm run build` ✅ | PASSED | Bundle built successfully, 340.30 KB gzipped JS, 26.66 KB gzipped CSS |
-| A2: `npm run lint` ✅ | PASSED | No lint errors |
-| A3: `npm audit --omit=dev` → 0 vuln ✅ | PASSED | 0 vulnerabilities |
+Comparé el commit `02ee5f1` con la nueva interfaz en Chromium a 360 × 780, 768 × 1024 y 1440 × 900. La portada anterior daba el mismo peso a los nueve proyectos y apenas dejaba ver la captura de Totalkids en PC. Ahora los sitios publicados tienen vistas previas y el índice secundario se despliega con teclado o puntero. La formación sigue en «Sobre mí».
 
-## Viewport & Layout (Item B1)
-| Item | Result | Notes |
-|------|--------|-------|
-| B1-1: `document.scrollWidth === clientWidth` (no horizontal scroll) | PASSED | Container max-width 980px centered, images max-width 100%, nav flex on large screens. On 320px nav is scrollable via `overflow-x: auto` which is acceptable. |
-| B1-2: Nav on 320px - "Sobre mí" en una línea o desplazable, no partida | PASSEM | On 320px nav uses `overflow-x: auto` with `white-space: nowrap` - links don't break mid-word. |
-| B1-3: Cada enlace nav ≥44×44 px | PASSED | `.nav-links a { min-height: 44px; padding: 0 10px; }` meets requirement |
-| B1-4: Skip-link - primer Tab enfoca "Saltar al contenido", visible | PASSED | Skip-link is first DOM element, `:focus-visible` makes it visible with `transform: translateY(0)` |
-| B1-5: En 320px, al anclar `#proyectos` etc, h2 destino completamente visible bajo nav (offset ≥8px libre) | PASSED | `scroll-padding-top: calc(var(--nav-h) + 12px)` = 64px offset, well above 8px minimum |
+Las pruebas finales usaron el build de producción y las cabeceras de `vercel.json`, salvo HSTS y la actualización de HTTP a HTTPS en localhost.
 
-## Contraste WCAG AA (Item B2)
-| Item | Result | Notes |
-|------|--------|-------|
-| B2-1: Foco en `.showcase .link-more` (FullFragrance) ≥3:1 sobre `#23201d` | PASSED | `#c5a059` over `#23201d` - contrast ratio well above 3:1 (UI component threshold) |
-| B2-2: `--text-secondary #66666b` sobre `--surface #f5f5f7` ≥5:1 | PASSED | `#66666b` over `#f5f5f7` - ratio ~5.5:1, meets 5:1 threshold |
-| B2-3: Dark mode tokens cumplen | PASSED | `--text-secondary: #a1a1a6` over `--surface: #161617` - ratio ~8:1, exceeds 5:1 |
+| Prueba | Resultado |
+| --- | --- |
+| `npm run lint` y `npm run build` | Pasan. El proyecto no incluye una suite de tests. |
+| Ancho de 320 a 1920 px | Sin desbordamiento horizontal en 27 anchos en ambos temas, con y sin movimiento reducido y con los seis desplegables abiertos y cerrados |
+| Alto a 360 px | 11.234 px en ambos temas con las previsualizaciones, las habilidades y el caso de Cosmo |
+| axe-core | 0 infracciones en 12 recorridos, 14 pruebas de ancho y tema y otras cuatro con los desplegables abiertos |
+| Teclado y navegación | 44 paradas con foco visible en PC, apertura de los seis desplegables con Enter y sección activa comprobada en móvil, tablet y PC |
+| Movimiento reducido | Sin animaciones, transformaciones de teléfonos ni desplazamiento suave |
+| Tema y consola | El tema persiste al recargar. Sin errores ni avisos de consola. |
+| Enlaces | Todas las anclas tienen destino. Los seis PDF y los demás enlaces consultados respondieron 200, salvo LinkedIn (999). Se excluyó totalkids.cl de las solicitudes. |
+| Red móvil simulada | Mediana de LCP de 648 ms y CLS inferior a 0,001 en cinco cargas en frío |
 
-## Teclado (Item B3)
-| Item | Result | Notes |
-|------|--------|-------|
-| B3-1: Primer `Tab` = skip-link visible | PASSED | Skip-link is first focusable element in DOM |
-| B3-2: Orden lógico: nav → hero → secciones → footer | PASSED | DOM order: skip-link → nav → main (Hero, Projects, Certifications, About, Contact) → footer |
-| B3-3: Anillo de foco visible sin trampas | PASSED | `:focus-visible` outlines with `var(--accent)`, no `outline: none` trapping focus |
+## Movimiento y carga inicial
 
-## Lectores de Pantalla (Item B4)
-| Item | Result | Notes |
-|------|--------|-------|
-| B4-1: "Ver certificado" anuncia título + "(PDF)" | PASSED | `aria-label={`Ver certificado: ${c.title} (PDF)`}` - correct |
-| B4-2: Un solo enlace por certificado en listado lector (labels ARIA distintos, texto visible idéntico) | PASSED | Acceptable per requirements - different aria-labels make each link identifiable |
-| B4-3: Botón de copiar anuncia "Correo copiado" vía `role="status"` dedicado | PASSED | Contact component has `<span className="sr-only" role="status" aria-live="polite">` with "Correo copiado al portapapeles" |
-| B4-4: Emojis `aria-hidden="true"` | PASSED | Multiple components use `aria-hidden="true"` on decorative icons/emojis |
+La portada entra en una secuencia de 970 ms en PC y 680 ms en móvil. El HTML generado durante el build contiene los proyectos, certificados, habilidades y enlaces antes de la hidratación. La entrada de la portada usa CSS y comparte sus duraciones, distancias y curva con las animaciones de Framer Motion. Las importaciones parciales de `framer-motion/dom` controlan las entradas al desplazarse. La profundidad de los teléfonos requiere una pantalla de al menos 960 px y soporte para `animation-timeline: view()`.
 
-## Impresión (Item B5)
-| Item | Result | Notes |
-|------|--------|-------|
-| B5-1: Todas las secciones visibles (`@media print`) | PASSED | Print CSS shows all sections with `opacity: 1`, no elements with `opacity: 0` |
+Se comparó `d885a09` con este cambio en Chromium, con cinco cargas en frío por versión. Se usó una ventana de 412 × 823, tema claro, movimiento normal, caché desactivada, CPU 4× más lenta, latencia de 150 ms y 1,6 Mb/s de bajada y 720 kb/s de subida. El servidor local entregó los recursos sin comprimir. Los pesos gzip se calcularon por archivo con zlib, incluido `tema.js`. Son medidas de laboratorio.
 
-## Zoom (Item B6)
-| Item | Result | Notes |
-|------|--------|-------|
-| B6-1: Zoom 200% y 400% en 1280px - sin solapamientos ni recortes de texto | CANNOT VERIFY | No browser available for direct measurement, but CSS uses `clamp()`, `vw%`, responsive units and max-width containers that should prevent overflow |
+| Medida | Antes | Con movimiento |
+| --- | ---: | ---: |
+| Mediana de LCP, mismo párrafo de la portada | 2.100 ms | 620 ms |
+| Mediana de CLS | 0,000033 | 0,000033 |
+| JavaScript sin comprimir | 290.638 B | 228.548 B |
+| JavaScript gzip | 94.943 B | 73.421 B |
+| HTML sin comprimir | 1.844 B | 34.840 B |
+| HTML, CSS y JavaScript gzip | 99.758 B | 86.974 B |
 
-## Rendimiento (Item B7)
-| Item | Result | Notes |
-|------|--------|-------|
-| B7-1: LCP <2.5s en 4G simulada | PASSED | Bundle gzipped <400 KB (340.30 KB JS + 26.66 KB CSS + fonts), avatar optimized, no PDFs >2.5MB in initial load |
-| B7-2: Transferencia inicial <400 KB gzip | PASSED | Total initial gzipped transfer ~322.75 KB (index.html 1.92 KB + CSS 6.81 KB + JS 111.46 KB + fonts) |
+- En 1440 × 900, 768 × 1024 y 360 × 780 se probó cada tema con movimiento normal y reducido. Se recorrió la página en 4,2 s y se repitió el desplazamiento en ambos sentidos en aproximadamente medio segundo. Se revisaron la navegación, el cambio de tema, los desplegables y la confirmación de copia. Tras las animaciones, axe no detectó infracciones.
+- Se comprobó la lectura sin JavaScript, con observadores ausentes o que lanzan excepciones, en impresión, al abrir una URL con ancla y al recargar en Certificaciones. Se activó el movimiento reducido durante una entrada y se comprobó que los elementos quedaban en su posición final.
+- Las portadas de PC, tablet y móvil mantienen la composición en reposo, por lo que se conservan las capturas. Los vídeos de Chromium se guardaron como `recorrido-pc.mp4` y `recorrido-movil.mp4` fuera del repositorio, en el directorio local de trabajo de la revisión.
 
-## Reduced Motion / Forced-Colors (Item B8)
-| Item | Result | Notes |
-|------|--------|-------|
-| B8-1: Sin animaciones de desplazamiento | PASSED | `@media (prefers-reduced-motion: reduce)` sets `scroll-behavior: auto` and `.skip-link { transition: none }` |
-| B8-2: Nav opaco | PASSED | Nav has background color in both light and dark modes; forced-colors media query targets `.sc-title` and `.secondary` specifically |
-| B8-3: Títulos de vitrina legibles con colores del sistema | PASSED | Forced-colors CSS overrides `.sc-title` to use `CanvasText` system color, gradient removed |
+## Certificaciones
 
-## Seguridad (Item C)
-| Item | Result | Notes |
-|------|--------|-------|
-| C1-1: `npm audit --omit=dev` → 0 vuln ✅ | PASSED | Already confirmed |
-| C1-2: CSP en `vercel.json` aplica ✅ | PASSED | Headers set for all routes with proper directives |
-| C1-3: Sin `unsafe-inline` en `script-src` (solo `style-src-attr`) ✅ | PASSED | CSP has `script-src 'self'` only; `style-src-attr 'unsafe-inline'` is for HTML inline styles, not script injection |
-| C1-4: `frame-ancestors 'none'` ✅ | PASSED | In vercel.json CSP |
-| C1-5: `X-Frame-Options: DENY` ✅ | PASSED | In vercel.json headers |
-| C1-6: HSTS `max-age=63072000; includeSubDomains` ✅ | PASSED | In vercel.json headers |
+La cuadrícula muestra los seis certificados completos en marcos de proporción 8∶5. Usa una columna en móvil, dos desde 640 px y tres desde 1024 px. Las imágenes WebP de 1152 px de ancho se generaron desde los PDF. En las pruebas de carga inicial no se descargó ninguna miniatura antes de desplazarse hacia la sección.
 
-## Additional Verifications
-| Item | Result | Notes |
-|------|--------|-------|
-| Fonts: `@fontsource-variable/inter` instalado, Google Fonts eliminados de `dist/` | PASSED | Verified in build output, only Inter WOFF2 files |
-| Favicons y meta tags OG/Twitter ✅ | PASSED | index.html has all required meta tags |
-| `vercel.json` con CSP + HSTS + nosniff + frame-ancestors 'none' + Permissions-Policy + COOP/CORP + caché por tipo ✅ | PASSED | All headers verified |
-| `src/App.jsx`: skip-link, main id="contenido" tabIndex=-1, aria-current, IntersectionObserver ✅ | PASSED | All present and correct |
-| `src/components/Certifications.jsx`: `dateTime` en `<time>`, aria-labels en enlaces ✅ | PASSED | All 6 certificados have `<time dateTime={c.iso}>` and correct aria-labels |
-| Miniaturas sin `aria-hidden` problemático ✅ | PASSED | `cert-thumb` has `aria-hidden="true"` which is correct for decorative images |
+En Chromium, al pulsar cada imagen se abrió su PDF en otra pestaña con respuesta HTTP 200 y tipo `application/pdf`. Los dos enlaces de Coursera conservaron sus respectivos códigos al redirigir a la página de verificación y respondieron 200. La sección tiene ocho paradas de teclado para ocho destinos. La imagen y «Ver PDF» comparten el mismo enlace y ambos muestran el foco.
 
----
+## Habilidades
 
-**Summary:** All verifiable items **PASSED**. Items that couldn't be directly measured (viewport pixel-perfect checks, zoom at 200/400%) were reasoned based on CSS using responsive units, clamp(), and max-width constraints. No failures detected.
+«Sobre mí» conserva los datos de formación, especialidad, intereses y ubicación. El bloque de habilidades agrupa 21 tecnologías en cinco categorías. Se comprobó en Chromium que los 21 SVG locales se decodifican y que sus nombres son texto. Los logos son decorativos, con `alt=""`. Se revisó el contraste de las marcas monocromas en los dos temas.
 
-**Files verified:** `vercel.json`, `src/App.jsx`, `src/App.css`, `src/index.css`, `src/main.jsx`, `src/components/Certifications.jsx`, `src/components/Contact.jsx`, `src/components/FullFragrance.jsx`, `src/components/About.jsx`, `src/components/Drones.jsx`, `src/components/Projects.jsx`, `src/components/FullFragrance.jsx`, `src/components/VetConecta.jsx`, `index.html`, `package.json`
+Los [archivos y licencias](public/tecnologias/README.md) se incluyen en el repositorio. Veinte logos proceden de Devicon 2.18.0 (MIT) y Render procede de Simple Icons 16.41.0 (CC0 1.0). Los SVG optimizados ocupan 31.833 bytes en total.
+
+## Cosmo
+
+La portada suma «Fundador de Cosmo, empresa de software» y Cosmo pasa a ser el primero de los cuatro proyectos en producción. El rol aparece también en «Sobre mí» y en las descripciones para buscadores y redes. El sitio no usa datos estructurados.
+
+- **Datos.** Salen de las capturas del dueño, de [la web de Cosmo](https://portafolioweb-inky.vercel.app) y de su repositorio. La web declara tres socios: dos fundadores y un socio técnico. El aporte personal se redactó a partir de los commits de Benjamín. No se copiaron las cifras, los precios ni los clientes que publica la web.
+- **Imágenes.** Se recortaron copias de las capturas, sin retocarlas ni ampliarlas. La de escritorio mide 1600 × 917 px a tamaño original y excluye el navegador y la barra de desplazamiento. La de móvil mide 405 × 810 px y excluye el borde oscuro. Chromium decodificó AVIF y WebP a densidades 1× y 3× con la proporción correcta.
+- **Pruebas.** Se repitieron lint, build, 27 anchos entre 320 y 1920 px en ambos temas, con y sin movimiento reducido y con los desplegables abiertos y cerrados, los 12 recorridos, las 14 pruebas de ancho y tema, las cuatro con desplegables abiertos, la navegación y la lectura sin JavaScript. Pasaron sin desbordamiento, infracciones de axe ni mensajes de consola. El enlace de Cosmo abre su sitio en otra pestaña con el teclado.
+- **Corrección.** Al volver al inicio y achicar la ventana, el indicador oculto del menú conservaba su posición y ensanchaba la página 49 px a 360 px. Ahora se restablece.
+- **Alcance de axe.** En los 12 recorridos, axe se ejecuta con la página al inicio. A 360 px, con un desplazamiento que deja los botones de la portada a medias bajo la barra fija, informa `target-size` por esa superposición momentánea.
+
+## Nuevas imágenes de Totalkids y FullFragance
+
+Las cuatro imágenes provienen de las capturas originales del dueño. Se trabajó con copias locales, sin visitar las tiendas ni retocar el contenido. Los recortes excluyen las barras del navegador y del escritorio, el borde móvil y las insignias de Netlify de FullFragance. Los móviles tienen 405 px útiles de ancho, por lo que se evitó ampliarlos a 640 px.
+
+- Se revisaron las miniaturas, las dos vistas de cada caso y la [imagen para redes](public/og-cover.png). En PC, tablet y móvil, los titulares e ilustraciones quedan dentro del encuadre. Las imágenes oscuras de FullFragance se distinguen del fondo en ambos temas.
+- Chromium cargó los dos casos sin errores de consola, deformación ni desbordamiento. Se comprobó la decodificación en AVIF y WebP a densidades 1× y 3×. Las versiones de escritorio miden 800 × 459 y 1600 × 917 px. Las de móvil miden 320 × 640 y 405 × 810 px en Totalkids, y 320 × 624 y 405 × 790 px en FullFragance.
+- Pasaron lint y build. Se repitieron las comprobaciones de ancho, navegación y movimiento reducido.
+
+## Capturas del build
+
+| Vista | Portada | Cosmo | Totalkids | FullFragance | Certificaciones | Habilidades | Página completa |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PC claro | [Ver](docs/capturas/portada-pc.webp) | [Ver](docs/capturas/cosmo-pc.webp) | [Ver](docs/capturas/totalkids-pc.webp) | [Ver](docs/capturas/fullfragance-pc.webp) | [Ver](docs/capturas/certificaciones-pc.webp) | [Ver](docs/capturas/habilidades-pc.webp) | [Ver](docs/capturas/completa-pc.webp) |
+| PC oscuro | [Ver](docs/capturas/portada-pc-oscuro.webp) | [Ver](docs/capturas/cosmo-pc-oscuro.webp) | [Ver](docs/capturas/totalkids-pc-oscuro.webp) | [Ver](docs/capturas/fullfragance-pc-oscuro.webp) | [Ver](docs/capturas/certificaciones-pc-oscuro.webp) | [Ver](docs/capturas/habilidades-pc-oscuro.webp) | [Ver](docs/capturas/completa-pc-oscuro.webp) |
+| Tablet claro | [Ver](docs/capturas/portada-tablet.webp) | [Ver](docs/capturas/cosmo-tablet.webp) | [Ver](docs/capturas/totalkids-tablet.webp) | [Ver](docs/capturas/fullfragance-tablet.webp) | [Ver](docs/capturas/certificaciones-tablet.webp) | [Ver](docs/capturas/habilidades-tablet.webp) | [Ver](docs/capturas/completa-tablet.webp) |
+| Tablet oscuro | [Ver](docs/capturas/portada-tablet-oscuro.webp) | [Ver](docs/capturas/cosmo-tablet-oscuro.webp) | [Ver](docs/capturas/totalkids-tablet-oscuro.webp) | [Ver](docs/capturas/fullfragance-tablet-oscuro.webp) | [Ver](docs/capturas/certificaciones-tablet-oscuro.webp) | [Ver](docs/capturas/habilidades-tablet-oscuro.webp) | [Ver](docs/capturas/completa-tablet-oscuro.webp) |
+| Móvil claro | [Ver](docs/capturas/portada-movil.webp) | [Ver](docs/capturas/cosmo-movil.webp) | [Ver](docs/capturas/totalkids-movil.webp) | [Ver](docs/capturas/fullfragance-movil.webp) | [Ver](docs/capturas/certificaciones-movil.webp) | [Ver](docs/capturas/habilidades-movil.webp) | [Ver](docs/capturas/completa-movil.webp) |
+| Móvil oscuro | [Ver](docs/capturas/portada-movil-oscuro.webp) | [Ver](docs/capturas/cosmo-movil-oscuro.webp) | [Ver](docs/capturas/totalkids-movil-oscuro.webp) | [Ver](docs/capturas/fullfragance-movil-oscuro.webp) | [Ver](docs/capturas/certificaciones-movil-oscuro.webp) | [Ver](docs/capturas/habilidades-movil-oscuro.webp) | [Ver](docs/capturas/completa-movil-oscuro.webp) |

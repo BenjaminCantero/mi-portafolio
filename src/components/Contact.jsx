@@ -1,6 +1,4 @@
-// src/components/Contact.jsx
 import { useState } from "react";
-import Reveal from "./Reveal";
 
 const EMAIL = "canteroalexander56@gmail.com";
 
@@ -18,42 +16,25 @@ function Contact() {
   };
 
   return (
-    <section id="contacto" className="section contact">
-      <div className="container">
-      <Reveal className="contact-panel">
-        <span className="eyebrow">Contacto</span>
-        <h2 className="section-title">Hablemos.</h2>
-        <p className="contact-lead">
-          Abierto a prácticas, proyectos y colaboraciones. Respondo por correo.
-        </p>
-
-        <div className="contact-email">
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <button
-            type="button"
-            className="copy-btn"
-            onClick={handleCopyEmail}
-            aria-label="Copiar correo electrónico"
-          >
-            {copied ? "Copiado" : "Copiar"}
+    <section id="contacto" className="section contact" aria-labelledby="t-contacto">
+      <div className="container split">
+        <h2 id="t-contacto">Contacto</h2>
+        <div>
+        <p>Estoy abierto a prácticas, proyectos y colaboraciones. Respondo por correo.</p>
+        <a className="contact-email" href={`mailto:${EMAIL}`}>
+          canteroalexander56<wbr />@gmail.com
+        </a>
+        <div className="actions">
+          <button type="button" className="btn" onClick={handleCopyEmail}>
+            <span className={copied ? "copied" : undefined}>{copied ? "Correo copiado" : "Copiar correo"}</span>
           </button>
-          <span className="sr-only" role="status" aria-live="polite">
+          <span className="sr-only" role="status">
             {copied ? "Correo copiado al portapapeles" : ""}
           </span>
+          <a href="https://github.com/BenjaminCantero" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/benjamín-alexander-cantero-garrido-7628b7321" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
-
-        <div className="actions contact-links">
-          <a href="https://github.com/BenjaminCantero" target="_blank" rel="noreferrer" className="link-more">
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/benjamín-alexander-cantero-garrido-7628b7321" target="_blank" rel="noreferrer" className="link-more">
-            LinkedIn
-          </a>
-          <a href="/cv-benjamin-cantero.pdf" download className="link-more">
-            Descargar CV
-          </a>
         </div>
-      </Reveal>
       </div>
     </section>
   );

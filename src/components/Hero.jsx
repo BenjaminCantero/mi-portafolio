@@ -1,55 +1,49 @@
-// src/components/Hero.jsx
-import Reveal from "./Reveal";
-import avatarAvif from "../assets/avatar-112.avif";
-import avatarWebp from "../assets/avatar-112.webp";
+import { live, others } from "../data/projects";
+import Shot from "./Shot";
 
 function Hero() {
   return (
-    <header id="inicio" className="hero">
-      <div className="container">
-        <Reveal>
-          <a href="#sobre-mi" className="hero-pill">
-            <span className="hero-pill-dot" />
-            Disponible para trabajar
-          </a>
-          <p className="hero-greeting">Hola, soy</p>
-          <h1 className="hero-title">
-            Benjamín Cantero
-            <span className="secondary"> Desarrollador Full Stack</span>
-          </h1>
-          <p className="hero-lead">
-            Ingeniero Civil Informático especializado en construir aplicaciones
-            web modernas, escalables y con experiencias de usuario excepcionales.
-            Apasionado por el código limpio y las arquitecturas bien diseñadas.
+    <section id="inicio" className="hero" aria-labelledby="nombre">
+      <div className="container hero-grid">
+        <div className="hero-text">
+          <h1 id="nombre">Benjamín Cantero</h1>
+          <p className="hero-role">Desarrollador full stack</p>
+          <p className="hero-founder">Fundador de Cosmo, empresa de software</p>
+          <p className="hero-note">
+            Construyo tiendas en línea, sistemas de reservas y aplicaciones móviles,
+            desde la base de datos hasta la interfaz.
           </p>
-        </Reveal>
-
-        <Reveal className="hero-bottom" delay={0.12}>
-          <div className="hero-person">
-            <picture className="hero-avatar-wrap">
-              <source type="image/avif" srcSet={avatarAvif} />
-              <source type="image/webp" srcSet={avatarWebp} />
-              <img
-                src={avatarWebp}
-                alt=""
-                className="hero-avatar"
-                width="56"
-                height="56"
-                decoding="async"
-              />
-            </picture>
-            <div>
-              <strong>Benjamín Cantero</strong>
-              <span>Ingeniero Civil Informático · Chile</span>
-            </div>
-          </div>
+          <p className="availability">Disponible en Chile para trabajo remoto o presencial.</p>
           <div className="actions">
-            <a href="#proyectos" className="btn">Ver proyectos</a>
-            <a href="#contacto" className="link-more">Contacto</a>
+            <a href="#contacto" className="btn">Contacto</a>
+            <a href="https://github.com/BenjaminCantero" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/benjamín-alexander-cantero-garrido-7628b7321" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
-        </Reveal>
+        </div>
+        <nav className="index" aria-label="Índice de proyectos">
+          <h2>En producción</h2>
+          <ul>
+            {live.map(({ id, name, kind, desktop }) => (
+              <li key={id}>
+                <a href={`#${id}`}>
+                  <Shot shot={{ ...desktop, alt: "", sizes: "116px" }} className="preview" />
+                  <span>{name}<span className="index-kind">{kind}</span></span>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4 5l12 11M5 16h11V5" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <details>
+            <summary>Otros proyectos</summary>
+            <ul className="index-more">
+              {others.map(({ id, name }) => <li key={id}><a href={`#${id}`}>{name}</a></li>)}
+            </ul>
+          </details>
+        </nav>
       </div>
-    </header>
+    </section>
   );
 }
 
