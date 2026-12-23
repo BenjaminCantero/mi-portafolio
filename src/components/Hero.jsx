@@ -8,6 +8,7 @@ function Hero() {
         <div className="hero-text">
           <h1 id="nombre">Benjamín Cantero</h1>
           <p className="hero-role">Desarrollador full stack</p>
+          <p className="hero-founder">Fundador de Cosmo, empresa de software</p>
           <p className="hero-note">
             Construyo tiendas en línea, sistemas de reservas y aplicaciones móviles,
             desde la base de datos hasta la interfaz.

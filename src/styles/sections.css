@@ -2,6 +2,7 @@
 .hero { padding-top: clamp(36px, 5vw, 76px); }
 .hero-grid { display: grid; gap: 38px 5%; align-items: start; }
 .hero-role { margin-top: 8px; color: var(--accent); font-size: clamp(1.55rem, 2.7vw, 2.4rem); font-weight: 520; line-height: 1.15; letter-spacing: -0.025em; }
+.hero-founder { margin-top: 8px; text-wrap: balance; font-size: clamp(1rem, 1.55vw, 1.375rem); font-weight: 550; line-height: 1.3; }
 .hero-note { margin-top: 24px; max-width: 43ch; text-wrap: balance; font-size: clamp(1.125rem, 1.55vw, 1.375rem); line-height: 1.45; }
 .availability { margin-top: 12px; color: var(--ink-2); font-size: clamp(var(--fs-s), 1.25vw, var(--fs-m)); }
 .hero .actions { margin-top: 26px; }

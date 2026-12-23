@@ -1,5 +1,13 @@
 // Contenido de los proyectos. `color` es el acento de cada uno: solo se usa en
 // el filete de la captura y en la marca del listado, nunca detrás de texto.
+import cosmoEscritorio800Avif from "../assets/capturas/cosmo-portada-800.avif";
+import cosmoEscritorio800Webp from "../assets/capturas/cosmo-portada-800.webp";
+import cosmoEscritorio1600Avif from "../assets/capturas/cosmo-portada-1600.avif";
+import cosmoEscritorio1600Webp from "../assets/capturas/cosmo-portada-1600.webp";
+import cosmoMovil320Avif from "../assets/capturas/cosmo-movil-320.avif";
+import cosmoMovil320Webp from "../assets/capturas/cosmo-movil-320.webp";
+import cosmoMovil405Avif from "../assets/capturas/cosmo-movil-405.avif";
+import cosmoMovil405Webp from "../assets/capturas/cosmo-movil-405.webp";
 import tkEscritorio800Avif from "../assets/capturas/totalkids-portada-800.avif";
 import tkEscritorio800Webp from "../assets/capturas/totalkids-portada-800.webp";
 import tkEscritorio1600Avif from "../assets/capturas/totalkids-portada-1600.avif";
@@ -48,6 +56,40 @@ const PHONE = "(min-width: 1240px) 140px, (min-width: 960px) 11vw, 18vw";
 
 // Con sitio publicado: van primero y como caso de estudio.
 export const live = [
+  {
+    id: "cosmo",
+    name: "Cosmo",
+    kind: "Empresa de software",
+    color: "#286b5e",
+    lead: "Cosmo ofrece licencias, implementación y soporte de software a empresas en Chile. Su sitio reúne los productos, los planes y los proyectos de la empresa, con una vía de contacto directa.",
+    contribution: "Soy uno de sus fundadores. En el sitio implementé la marca, las páginas de proyectos, equipo, clientes y contacto, y el despliegue en Vercel.",
+    credit: "Dos fundadores y un socio técnico",
+    links: [{ href: "https://portafolioweb-inky.vercel.app", label: "Visitar sitio de Cosmo" }],
+    desktop: {
+      alt: "Portada de Cosmo con el titular «Software que piensa contigo.» y un diagrama que conecta la marca con las secciones del sitio",
+      width: 1600,
+      height: 917,
+      sizes: FULL,
+      avif: `${cosmoEscritorio800Avif} 800w, ${cosmoEscritorio1600Avif} 1600w`,
+      webp: `${cosmoEscritorio800Webp} 800w, ${cosmoEscritorio1600Webp} 1600w`,
+      src: cosmoEscritorio800Webp,
+    },
+    phone: {
+      alt: "Portada móvil de Cosmo con el diagrama sobre el titular y los botones «Explorar productos» y «Hablar con ventas»",
+      width: 405,
+      height: 810,
+      sizes: PHONE,
+      avif: `${cosmoMovil320Avif} 320w, ${cosmoMovil405Avif} 405w`,
+      webp: `${cosmoMovil320Webp} 320w, ${cosmoMovil405Webp} 405w`,
+      src: cosmoMovil320Webp,
+    },
+    features: [
+      ["Diagrama navegable", "Cada nodo de la portada abre una sección del sitio con clic, toque o teclado."],
+      ["Contacto", "Formulario de consulta y acceso directo a WhatsApp, correo y teléfono."],
+      ["Arquitectura", "Dominio, casos de uso e infraestructura separados en la web y en la API. El repositorio incluye la API de servicios, proyectos y consultas."],
+    ],
+    stack: ["React 19", "TypeScript", "Vite", "React Router", "Express 5", "Prisma", "PostgreSQL", "Zod"],
+  },
   {
     id: "totalkids",
     name: "Totalkids",

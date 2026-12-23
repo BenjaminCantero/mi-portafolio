@@ -52,8 +52,9 @@ function About() {
         <h2 id="t-sobre-mi">Sobre mí</h2>
         <div className="about-text">
           <p className="about-lead">
-            Soy ingeniero civil informático. Trabajo tanto en la arquitectura de una
-            aplicación como en los detalles de su interfaz.
+            Soy ingeniero civil informático y fundador de Cosmo, una empresa de
+            software en Chile. Trabajo tanto en la arquitectura de una aplicación
+            como en los detalles de su interfaz.
           </p>
           <p>
             En equipo, me interesa que las decisiones técnicas se compartan y que
