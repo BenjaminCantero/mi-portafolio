@@ -14,39 +14,27 @@ const stack = [
 function About() {
   return (
     <section id="sobre-mi" className="section" aria-labelledby="t-sobre-mi">
-      <div className="container about">
+      <div className="container split">
+        <h2 id="t-sobre-mi">Sobre mí</h2>
         <div className="about-text">
-          <h2 id="t-sobre-mi">Sobre mí</h2>
           <p className="about-lead">
-            Soy Ingeniero Civil Informático y me gusta hacer el producto completo: desde la
-            arquitectura hasta el último detalle de la interfaz.
+            Soy Ingeniero Civil Informático y me ocupo del producto completo, desde la
+            arquitectura hasta los detalles de la interfaz.
           </p>
           <p>
-            Trabajo como desarrollador full stack aplicando Clean Code y arquitecturas que
-            aguantan crecer. Para mí el buen código es el que otra persona puede leer, mantener
-            y usar para resolver un problema real.
+            Trabajo como desarrollador full stack aplicando Clean Code y arquitecturas
+            escalables. El mejor código es legible, fácil de mantener y resuelve un problema
+            real.
           </p>
           <p>
-            Creo que los mejores productos salen de equipos que comparten decisiones y
-            conocimiento. Siempre estoy aprendiendo una tecnología nueva y buscando dónde
-            aplicarla.
+            Creo que los mejores productos nacen de equipos que comparten decisiones y
+            conocimiento, y sigo formándome en nuevas tecnologías.
           </p>
-        </div>
-        <dl className="facts">
-          {facts.map(([label, text]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="toolbox">
-          <h3>Con qué trabajo</h3>
-          <dl>
-            {stack.map(([label, items]) => (
+          <dl className="facts">
+            {[...facts, ...stack.map(([label, items]) => [label, items.join(", ")])].map(([label, text]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                {items.map((t) => <dd key={t}>{t}</dd>)}
+                <dd>{text}</dd>
               </div>
             ))}
           </dl>

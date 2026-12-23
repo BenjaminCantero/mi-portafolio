@@ -1,0 +1,71 @@
+/* Captura: siempre sobre fondo neutro, con un filete del color del proyecto */
+.stage { border-top: 3px solid var(--accent-project); background: var(--stage); padding: clamp(16px, 4vw, 56px) clamp(16px, 4vw, 56px) 0; overflow: hidden; }
+.stage picture { display: block; overflow: hidden; background: #fff; }
+.stage img { width: 100%; }
+.screen { border: 1px solid var(--bezel); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.handset { border: clamp(2px, 0.35vw, 5px) solid var(--bezel); border-bottom: 0; border-radius: clamp(10px, 1.5vw, 20px) clamp(10px, 1.5vw, 20px) 0 0; }
+
+.stage-duo { display: grid; align-items: end; }
+.stage-duo > * { grid-area: 1 / 1; }
+.stage-duo .screen { width: 90%; }
+.phone-slot { width: 26%; justify-self: end; }
+
+/* Casos de estudio */
+.case { display: grid; gap: 28px; margin-top: clamp(72px, 9vw, 128px); }
+h2 + .case { margin-top: clamp(28px, 3.5vw, 44px); }
+.kind { margin-top: 6px; color: var(--ink-2); }
+.credit { color: var(--ink-2); }
+.case-lead-text { margin-top: 16px; font-size: var(--fs-l); line-height: 1.5; max-width: 60ch; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 10px; }
+.project-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+.features { display: grid; gap: 18px 40px; }
+.features dt { font-weight: 600; }
+.features dd { color: var(--ink-2); max-width: 62ch; }
+.stack { display: flex; flex-wrap: wrap; margin-top: 22px; color: var(--ink-2); font-size: var(--fs-s); }
+.stack li:not(:last-child)::after { content: ","; margin-right: 0.35em; }
+
+@media (min-width: 760px) {
+  .case-lead .features { grid-template-columns: 1fr 1fr; }
+  .case-lead .stage-duo { grid-template-columns: minmax(0, 1fr) 20%; gap: clamp(20px, 3vw, 44px); }
+  .case-lead .stage-duo .screen, .case-lead .phone-slot { width: 100%; }
+  .case-lead .phone-slot { grid-column: 2; }
+}
+@media (min-width: 960px) {
+  .case { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; }
+  .case-lead .stage { grid-column: 1 / -1; }
+  .case-lead .case-intro { grid-column: 1 / span 5; }
+  .case-lead .case-detail { grid-column: 6 / -1; }
+  .case:not(.case-lead) { grid-template-rows: auto 1fr; row-gap: 24px; }
+  .case:not(.case-lead) .stage { grid-column: 1 / span 8; grid-row: 1 / span 2; align-self: start; padding: 40px 40px 0; }
+  .case:not(.case-lead) :is(.case-intro, .case-detail) { grid-column: 9 / -1; }
+}
+
+/* Otros proyectos: listado con detalle desplegable */
+.row { display: grid; gap: 12px 32px; padding-block: 28px; border-top: 1px solid var(--line); }
+h2 + .row { margin-top: clamp(28px, 3.5vw, 44px); }
+.row h3 { font-size: 1.25rem; }
+.row h3::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; background: var(--accent-project); }
+.row .kind { margin-top: 2px; font-size: var(--fs-s); }
+.row-body > p { max-width: 62ch; }
+.row .credit { margin-top: 6px; font-size: var(--fs-s); }
+.row .stack { margin-top: 10px; }
+.row .project-links { margin-top: 0; }
+.stage-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 3vw, 36px); margin-top: 22px; padding-inline: clamp(14px, 5vw, 72px); }
+.stage-phones .handset { max-height: clamp(150px, 30vw, 330px); }
+
+details { margin-top: 10px; }
+summary { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; color: var(--accent); font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+details[open] summary::before { transform: translateY(2px) rotate(225deg); }
+summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+details .features { padding-block: 10px 6px; }
+
+@media (min-width: 620px) { details .features { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) {
+  .row { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .row-head { grid-column: 1 / span 4; }
+  .row-body { grid-column: 5 / span 6; }
+  .row .project-links { grid-column: 11 / -1; justify-content: end; align-self: start; margin-top: -8px; }
+}

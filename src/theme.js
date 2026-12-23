@@ -1,5 +1,5 @@
 const KEY = "tema";
-const COLORS = { dia: "#cfe0e6", noche: "#0e2233" };
+const COLORS = { claro: "#fafbfb", oscuro: "#14181a" };
 
 function saved() {
   try {
@@ -11,8 +11,8 @@ function saved() {
 
 export function initialTheme() {
   const value = saved();
-  if (value === "dia" || value === "noche") return value;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "noche" : "dia";
+  if (value === "claro" || value === "oscuro") return value;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
 }
 
 export function applyTheme(theme) {

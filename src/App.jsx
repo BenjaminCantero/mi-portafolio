@@ -16,7 +16,7 @@ function App({ initialTheme }) {
   const [activeSection, setActiveSection] = useState("");
 
   const toggleTheme = () => {
-    const next = theme === "noche" ? "dia" : "noche";
+    const next = theme === "oscuro" ? "claro" : "oscuro";
     applyTheme(next);
     saveTheme(next);
     setTheme(next);
