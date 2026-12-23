@@ -1,5 +1,5 @@
 const facts = [
-  ["Educación", "Ingeniería Civil Informática, Universidad Católica de Temuco"],
+  ["Educación", "Ingeniería Civil Informática, Universidad Católica de Temuco (en curso)"],
   ["Especialidad", "Desarrollo full stack con React, Node.js y Python"],
   ["Intereses", "UI/UX y arquitectura de software"],
   ["Ubicación", "Chile, disponible en remoto o presencial"],
@@ -52,9 +52,9 @@ function About() {
         <h2 id="t-sobre-mi">Sobre mí</h2>
         <div className="about-text">
           <p className="about-lead">
-            Soy ingeniero civil informático y fundador de Cosmo, una empresa de
-            software en Chile. Trabajo tanto en la arquitectura de una aplicación
-            como en los detalles de su interfaz.
+            Soy estudiante de Ingeniería Civil Informática y fundador de Cosmo, una
+            empresa de software en Chile. Trabajo tanto en la arquitectura de una
+            aplicación como en los detalles de su interfaz.
           </p>
           <p>
             En equipo, me interesa que las decisiones técnicas se compartan y que

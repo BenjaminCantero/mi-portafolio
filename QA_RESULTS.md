@@ -8,7 +8,7 @@ Las pruebas finales usaron el build de producción y las cabeceras de `vercel.js
 | --- | --- |
 | `npm run lint` y `npm run build` | Pasan. El proyecto no incluye una suite de tests. |
 | Ancho de 320 a 1920 px | Sin desbordamiento horizontal en 27 anchos en ambos temas, con y sin movimiento reducido y con los seis desplegables abiertos y cerrados |
-| Alto a 360 px | 11.206 px en ambos temas con las previsualizaciones, las habilidades y el caso de Cosmo |
+| Alto a 360 px | 11.234 px en ambos temas con las previsualizaciones, las habilidades y el caso de Cosmo |
 | axe-core | 0 infracciones en 12 recorridos, 14 pruebas de ancho y tema y otras cuatro con los desplegables abiertos |
 | Teclado y navegación | 44 paradas con foco visible en PC, apertura de los seis desplegables con Enter y sección activa comprobada en móvil, tablet y PC |
 | Movimiento reducido | Sin animaciones, transformaciones de teléfonos ni desplazamiento suave |
