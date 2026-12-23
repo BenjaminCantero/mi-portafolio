@@ -10,5 +10,5 @@ Medido con Chromium sobre el build de producción, servido con las cabeceras de 
 | Teclado | 47 paradas, todas con foco visible; los detalles se abren con Enter |
 | Movimiento reducido | Sin animaciones ni desplazamiento suave |
 | Consola | Sin errores ni avisos |
-| Alto de la página a 360 px | 9.069 px (la versión anterior medía 16.633) |
-| Red lenta simulada (1,6 Mb/s, CPU 4x, sin compresión) en móvil | LCP 2,2 s, CLS 0 |
+| Alto de la página a 360 px | 9.642 px (la versión anterior medía 16.633) |
+| Red lenta simulada (1,6 Mb/s, CPU 4x, sin compresión) en móvil | LCP 2,1 s, CLS 0 |

@@ -42,8 +42,9 @@ h2 + .row { margin-top: clamp(28px, 3.5vw, 44px); }
 .row .credit { margin-top: 6px; font-size: var(--fs-s); }
 .row .stack { margin-top: 10px; }
 .row .project-links { margin-top: 0; }
-.stage-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 3vw, 36px); margin-top: 22px; padding-inline: clamp(14px, 5vw, 72px); }
-.stage-phones .handset { max-height: clamp(150px, 30vw, 330px); }
+.stage-phones { --gap: clamp(10px, 3vw, 36px); display: flex; justify-content: center; gap: var(--gap); margin-top: 22px; padding-inline: clamp(14px, 5vw, 72px); }
+.stage-phones .handset { width: calc((100% - 2 * var(--gap)) / 3); max-height: clamp(150px, 30vw, 330px); }
+.stage-tablets .handset { width: calc((100% - 2 * var(--gap)) / 2); border-radius: clamp(8px, 1vw, 14px) clamp(8px, 1vw, 14px) 0 0; }
 
 details { margin-top: 10px; }
 summary { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; color: var(--accent); font-weight: 600; cursor: pointer; list-style: none; }

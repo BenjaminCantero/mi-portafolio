@@ -2,7 +2,7 @@ import Shot from "./Shot";
 import { Features, ProjectLinks, Stack } from "./ProjectParts";
 
 function ProjectRow({ project }) {
-  const { id, name, kind, color, lead, credit, links, phones, features, stack } = project;
+  const { id, name, kind, color, lead, credit, links, phones, tablet, features, stack } = project;
   return (
     <article id={id} className="row" style={{ "--accent-project": color }} aria-labelledby={`t-${id}`}>
       <div className="row-head">
@@ -14,7 +14,7 @@ function ProjectRow({ project }) {
         {credit && <p className="credit">{credit}</p>}
         <Stack items={stack} name={name} />
         {phones && (
-          <div className="stage stage-phones">
+          <div className={tablet ? "stage stage-phones stage-tablets" : "stage stage-phones"}>
             {phones.map((p) => <Shot key={p.alt} shot={p} className="handset" />)}
           </div>
         )}

@@ -30,6 +30,18 @@ import sfSesionAvif from "../assets/capturas/strongerfit-sesion-390.avif";
 import sfSesionWebp from "../assets/capturas/strongerfit-sesion-390.webp";
 import sfProgresoAvif from "../assets/capturas/strongerfit-progreso-390.avif";
 import sfProgresoWebp from "../assets/capturas/strongerfit-progreso-390.webp";
+import vcInicioAvif from "../assets/capturas/vetconecta-inicio-390.avif";
+import vcInicioWebp from "../assets/capturas/vetconecta-inicio-390.webp";
+import vcCitasAvif from "../assets/capturas/vetconecta-citas-390.avif";
+import vcCitasWebp from "../assets/capturas/vetconecta-citas-390.webp";
+import huInicioAvif from "../assets/capturas/healup-inicio-640.avif";
+import huInicioWebp from "../assets/capturas/healup-inicio-640.webp";
+import huMapaAvif from "../assets/capturas/healup-mapa-640.avif";
+import huMapaWebp from "../assets/capturas/healup-mapa-640.webp";
+import paResumenAvif from "../assets/capturas/promapp-resumen-390.avif";
+import paResumenWebp from "../assets/capturas/promapp-resumen-390.webp";
+import paCalculadoraAvif from "../assets/capturas/promapp-calculadora-390.avif";
+import paCalculadoraWebp from "../assets/capturas/promapp-calculadora-390.webp";
 
 const FULL = "(min-width: 1240px) 900px, (min-width: 760px) 72vw, 66vw";
 const PHONE = "(min-width: 760px) 220px, 18vw";
@@ -171,6 +183,10 @@ export const others = [
     lead: "Carnet veterinario digital, historial clínico, reserva de horas y recordatorios de medicamentos para dueños de mascotas.",
     credit: "Equipo de 3, con Nicolás Arriagada y Ricardo Garcés",
     links: [{ href: "https://github.com/BenjaminCantero/Vetconecta-mobile/tree/Develop", label: "Ver código" }],
+    phones: [
+      { alt: "Inicio de VetConecta con la ficha de Rocky: edad, peso y próximo control", avif: vcInicioAvif, src: vcInicioWebp },
+      { alt: "Citas pasadas de Rocky agrupadas por mes, con su estado, veterinario y hora", avif: vcCitasAvif, src: vcCitasWebp },
+    ].map((p) => ({ ...p, webp: p.src, width: 390, height: 767 })),
     features: [
       ["Todo sigue a la mascota activa", "El inicio muestra su próximo control y los medicamentos del día. Cambias de mascota y toda la app la sigue."],
       ["Carnet digital", "El historial clínico se dibuja como una línea de tiempo."],
@@ -188,6 +204,11 @@ export const others = [
     color: "#c24a33",
     lead: "Salud y entrenamiento: rutinas, sesiones, registro de dolor y lesiones, y logros. App en Flutter con backend propio.",
     links: [],
+    tablet: true,
+    phones: [
+      { alt: "Inicio de HealUp en tablet con la racha, la lesión activa, el seguimiento diario y los ejercicios de hoy", avif: huInicioAvif, src: huInicioWebp },
+      { alt: "Mapa corporal de HealUp en tablet para marcar la zona donde se siente dolor", avif: huMapaAvif, src: huMapaWebp },
+    ].map((p) => ({ ...p, webp: p.src, width: 640, height: 958 })),
     features: [
       ["Tu entrenamiento, a mano", "La pantalla principal reúne el progreso de la semana, el ejercicio actual y accesos rápidos."],
       ["Rutinas y ejercicios", "Series, repeticiones y cargas. Cada rutina se inicia, pausa y completa desde el móvil."],
@@ -203,6 +224,10 @@ export const others = [
     color: "#2f7f8f",
     lead: "Calculadora de promedios para estudiantes: lleva las notas de cada ramo y calcula cuánto falta para llegar a la nota que buscas.",
     links: [{ href: "https://github.com/BenjaminCantero/PromApp", label: "Ver código" }],
+    phones: [
+      { alt: "Resumen de PromApp con el promedio general, los ramos aprobados y los que están en riesgo", avif: paResumenAvif, src: paResumenWebp },
+      { alt: "Cálculo libre de PromApp con acceso al simulador de examen", avif: paCalculadoraAvif, src: paCalculadoraWebp },
+    ].map((p) => ({ ...p, webp: p.src, width: 390, height: 767 })),
     features: [
       ["Cálculo de notas", "Promedio ponderado en escala de 1,0 a 7,0 y nota necesaria en lo que queda por rendir o en el examen. Cada ramo define el peso del examen y su nota de eximición."],
       ["Lógica aislada y con tests", "Los cálculos son funciones puras, separadas de la interfaz. Hay tests de cálculo, simulador, flujo de ramos y guardado."],
