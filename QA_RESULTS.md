@@ -7,14 +7,33 @@ Las pruebas finales usaron el build de producción y las cabeceras de `vercel.js
 | Prueba | Resultado |
 | --- | --- |
 | `npm run lint` y `npm run build` | Pasan. El proyecto no incluye una suite de tests. |
-| Ancho de 320 a 1920 px | Sin desbordamiento horizontal en 27 anchos en ambos temas, con los seis desplegables abiertos y cerrados |
+| Ancho de 320 a 1920 px | Sin desbordamiento horizontal en 27 anchos en ambos temas, con y sin movimiento reducido y con los seis desplegables abiertos y cerrados |
 | Alto a 360 px | 10.054 px en ambos temas con las previsualizaciones y las habilidades |
-| axe-core | 0 infracciones en 14 combinaciones de ancho y tema y otras cuatro con los desplegables abiertos |
+| axe-core | 0 infracciones en 12 recorridos, 14 pruebas de ancho y tema y otras cuatro con los desplegables abiertos |
 | Teclado y navegación | 42 paradas con foco visible en PC, apertura de los seis desplegables con Enter y sección activa comprobada en móvil, tablet y PC |
 | Movimiento reducido | Sin animaciones, transformaciones de teléfonos ni desplazamiento suave |
 | Tema y consola | El tema persiste al recargar. Sin errores ni avisos de consola. |
 | Enlaces | Todas las anclas tienen destino. Los seis PDF y los demás enlaces consultados respondieron 200, salvo LinkedIn (999). Se excluyó totalkids.cl de las solicitudes. |
-| Red móvil simulada | LCP 2,18 s y CLS inferior a 0,001 en una ejecución a 1,6 Mb/s con CPU 4× más lenta, sin compresión |
+| Red móvil simulada | Mediana de LCP de 620 ms y CLS inferior a 0,001 en cinco cargas en frío |
+
+## Movimiento y carga inicial
+
+La portada entra en una secuencia de 970 ms en PC y 680 ms en móvil. El HTML generado durante el build contiene los proyectos, certificados, habilidades y enlaces antes de la hidratación. La entrada de la portada usa CSS y comparte sus duraciones, distancias y curva con las animaciones de Framer Motion. Las importaciones parciales de `framer-motion/dom` controlan las entradas al desplazarse. La profundidad de los teléfonos requiere una pantalla de al menos 960 px y soporte para `animation-timeline: view()`.
+
+Se comparó `d885a09` con este cambio en Chromium, con cinco cargas en frío por versión. Se usó una ventana de 412 × 823, tema claro, movimiento normal, caché desactivada, CPU 4× más lenta, latencia de 150 ms y 1,6 Mb/s de bajada y 720 kb/s de subida. El servidor local entregó los recursos sin comprimir. Los pesos gzip se calcularon por archivo con zlib, incluido `tema.js`. Son medidas de laboratorio.
+
+| Medida | Antes | Con movimiento |
+| --- | ---: | ---: |
+| Mediana de LCP, mismo párrafo de la portada | 2.100 ms | 620 ms |
+| Mediana de CLS | 0,000033 | 0,000033 |
+| JavaScript sin comprimir | 290.638 B | 228.548 B |
+| JavaScript gzip | 94.943 B | 73.421 B |
+| HTML sin comprimir | 1.844 B | 34.840 B |
+| HTML, CSS y JavaScript gzip | 99.758 B | 86.974 B |
+
+- En 1440 × 900, 768 × 1024 y 360 × 780 se probó cada tema con movimiento normal y reducido. Se recorrió la página en 4,2 s y se repitió el desplazamiento en ambos sentidos en aproximadamente medio segundo. Se revisaron la navegación, el cambio de tema, los desplegables y la confirmación de copia. Tras las animaciones, axe no detectó infracciones.
+- Se comprobó la lectura sin JavaScript, con observadores ausentes o que lanzan excepciones, en impresión, al abrir una URL con ancla y al recargar en Certificaciones. Se activó el movimiento reducido durante una entrada y se comprobó que los elementos quedaban en su posición final.
+- Las portadas de PC, tablet y móvil mantienen la composición en reposo, por lo que se conservan las capturas. Los vídeos de Chromium se guardaron como `recorrido-pc.mp4` y `recorrido-movil.mp4` fuera del repositorio, en el directorio local de trabajo de la revisión.
 
 ## Certificaciones
 
