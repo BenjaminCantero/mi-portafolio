@@ -5,17 +5,23 @@ const base = `${import.meta.env.BASE_URL}certificados/`;
 function Certifications() {
   return (
     <section id="certificaciones" className="section" aria-labelledby="t-certificaciones">
-      <div className="container split">
+      <div className="container">
         <h2 id="t-certificaciones">Certificaciones</h2>
         <ul className="certs">
           {certifications.map((c) => (
             <li key={c.file}>
-              <h3>{c.title}</h3>
               <p>
                 {c.issuer}, <time dateTime={c.iso}>{c.date.toLowerCase()}</time>
               </p>
-              <p className="cert-links">
+              <h3>{c.title}</h3>
+              <div className="cert-links">
                 <a href={`${base}${c.file}.pdf`} target="_blank" rel="noreferrer" aria-label={`Ver PDF del certificado: ${c.title}`}>
+                  <img
+                    src={`${base}${c.file}.webp`}
+                    alt={`Certificado de ${c.title} a nombre de Benjamín Cantero Garrido`}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   Ver PDF
                 </a>
                 {c.verify && (
@@ -23,7 +29,7 @@ function Certifications() {
                     Verificar
                   </a>
                 )}
-              </p>
+              </div>
             </li>
           ))}
         </ul>
