@@ -16,9 +16,9 @@ function CaseStudy({ project }) {
         {phone && (
           <M.div
             className="phone-slot"
-            initial={{ y: 32 }}
+            initial={{ y: 14 }}
             whileInView={{ y: 0 }}
-            transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
             viewport={{ once: true, amount: 0.3 }}
           >
             <Shot shot={phone} className="handset" />
@@ -27,9 +27,9 @@ function CaseStudy({ project }) {
       </div>
       <div className="case-intro">
         <h3 id={`t-${id}`}>{name}</h3>
-        <p className="kind">{kind}</p>
-        {credit && <p className="credit">{credit}</p>}
+        <p className="kind">{kind}{credit && ` · ${credit}`}</p>
         <p className="case-lead-text">{project.lead}</p>
+        <p className="contribution">{project.contribution}</p>
         <ProjectLinks links={links} name={name} />
       </div>
       <div className="case-detail">

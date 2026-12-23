@@ -18,17 +18,12 @@ function About() {
         <h2 id="t-sobre-mi">Sobre mí</h2>
         <div className="about-text">
           <p className="about-lead">
-            Soy Ingeniero Civil Informático y me ocupo del producto completo, desde la
-            arquitectura hasta los detalles de la interfaz.
+            Soy ingeniero civil informático. Trabajo tanto en la arquitectura de una
+            aplicación como en los detalles de su interfaz.
           </p>
           <p>
-            Trabajo como desarrollador full stack aplicando Clean Code y arquitecturas
-            escalables. El mejor código es legible, fácil de mantener y resuelve un problema
-            real.
-          </p>
-          <p>
-            Creo que los mejores productos nacen de equipos que comparten decisiones y
-            conocimiento, y sigo formándome en nuevas tecnologías.
+            En equipo, me interesa que las decisiones técnicas se compartan y que
+            el código sea fácil de entender y mantener.
           </p>
           <dl className="facts">
             {[...facts, ...stack.map(([label, items]) => [label, items.join(", ")])].map(([label, text]) => (

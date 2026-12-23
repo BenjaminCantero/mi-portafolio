@@ -43,8 +43,8 @@ import paResumenWebp from "../assets/capturas/promapp-resumen-390.webp";
 import paCalculadoraAvif from "../assets/capturas/promapp-calculadora-390.avif";
 import paCalculadoraWebp from "../assets/capturas/promapp-calculadora-390.webp";
 
-const FULL = "(min-width: 1240px) 900px, (min-width: 760px) 72vw, 66vw";
-const PHONE = "(min-width: 760px) 220px, 18vw";
+const FULL = "(min-width: 1240px) 540px, (min-width: 960px) 42vw, 68vw";
+const PHONE = "(min-width: 1240px) 140px, (min-width: 960px) 11vw, 18vw";
 
 // Con sitio publicado: van primero y como caso de estudio.
 export const live = [
@@ -53,7 +53,8 @@ export const live = [
     name: "Totalkids",
     kind: "Tienda en línea",
     color: "#d99a1c",
-    lead: "Tienda de muebles infantiles para hogares, jardines y colegios. Reúne el catálogo, la compra en línea y un panel desde el que el equipo de la tienda administra todo el negocio.",
+    lead: "Hogares, jardines y colegios pueden comprar muebles infantiles sin crear una cuenta. El equipo de Totalkids gestiona los pedidos y el inventario desde un mismo panel.",
+    contribution: "Diseñé la tienda e implementé el catálogo, el carrito y el pago. También preparé la base técnica, el acceso y el menú del panel, el SEO y el despliegue en servidor propio.",
     credit: "Equipo de 3",
     links: [{ href: "https://totalkids.cl", label: "Visitar totalkids.cl" }],
     desktop: {
@@ -75,9 +76,8 @@ export const live = [
       src: tkMovil320Webp,
     },
     features: [
-      ["Mi parte", "Base técnica del proyecto, diseño de la tienda, catálogo, carrito y pago, acceso y menú del panel, SEO y despliegue en servidor propio."],
       ["Búsqueda", "Tolera tildes, plurales, sinónimos y errores de escritura, y sugiere productos mientras se escribe."],
-      ["Compra y pagos", "Compra sin cuenta y pago con Flow. Un proceso aparte concilia los pagos, vence los pedidos impagos y envía los correos."],
+      ["Compra y pagos", "El pago se procesa con Flow. Un proceso en segundo plano concilia pagos, cancela pedidos vencidos y envía correos."],
       ["Panel de administración", "Pedidos, inventario, portada, cupones, plantillas de temporada y reportes, con permisos para administradores y operadores."],
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Express 5", "Prisma 7", "PostgreSQL", "Flow", "Vitest", "Nginx"],
@@ -87,7 +87,8 @@ export const live = [
     name: "FullFragance",
     kind: "Comparador de precios",
     color: "#a9772f",
-    lead: "Comparador de perfumes originales en Chile. Agrupa el mismo perfume publicado por distintas tiendas y lo ordena del más barato al más caro.",
+    lead: "Un mismo perfume aparece en varias tiendas chilenas a precios distintos. FullFragance reúne las ofertas en una sola ficha y las ordena de menor a mayor precio.",
+    contribution: "Rediseñé el buscador, los filtros y las fichas de perfumes. También integré las ofertas de Mercado Libre y reduje las consultas al servidor para evitar bloqueos al navegar.",
     credit: "Con Juan Valdebenito",
     links: [
       { href: "https://fullfragance.cl", label: "Visitar fullfragance.cl" },
@@ -112,7 +113,7 @@ export const live = [
       src: ffMovil320Webp,
     },
     features: [
-      ["Recomendaciones", "Un test olfativo por etapas y los favoritos alimentan sugerencias que explican su motivo."],
+      ["Recomendaciones", "El comparador explica cada sugerencia a partir de los favoritos y las respuestas a un test olfativo."],
       ["Cuentas", "JWT, acceso con Google y bcrypt. Al cambiar la contraseña se revocan las sesiones."],
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Node.js", "Express", "PostgreSQL"],
@@ -122,7 +123,8 @@ export const live = [
     name: "BarberíaApp",
     kind: "Sistema de reservas",
     color: "#6d777d",
-    lead: "Reserva de horas para barberías, con roles para cliente, barbero y administrador. En la imagen, el sitio de Dragon Studio.",
+    lead: "Los clientes de Dragon Studio pueden reservar sin crear una cuenta. La agenda muestra las horas disponibles según el barbero y el servicio que elijan.",
+    contribution: "Implementé la confirmación automática y las reglas que impiden reservar horas superpuestas, incluso con barberos distintos.",
     links: [
       { href: "https://barberiaapp-olive.vercel.app", label: "Visitar sitio" },
       { href: "https://github.com/BenjaminCantero/BarberiaApp", label: "Ver código" },
@@ -146,7 +148,7 @@ export const live = [
       src: barberiaMovil320Webp,
     },
     features: [
-      ["Reservas", "Disponibilidad en tiempo real, reserva sin cuenta y recordatorios por correo."],
+      ["Reservas", "Además de enviar recordatorios, el sistema cancela las citas afectadas por cambios de horario y avisa por correo."],
       ["Gestión", "Reseñas de barberos y reportes de ingresos, ocupación y servicios más pedidos."],
     ],
     stack: ["React", "Express", "Prisma", "PostgreSQL"],
@@ -193,7 +195,6 @@ export const others = [
       ["Reserva de horas", "Disponibilidad en vivo y manejo del conflicto cuando otra persona toma la misma hora."],
       ["Clean Architecture", "Cada funcionalidad se separa en presentación, dominio y datos, con fronteras verificadas por ESLint."],
       ["Trabajo en equipo", "Ramas personales que se integran en develop; main solo recibe código estable."],
-      ["Mi parte", "Carnet como línea de tiempo, disponibilidad y reserva, selector de mascota activa, detalle de mascota y rediseño de las pantallas según la maqueta."],
     ],
     stack: ["Expo SDK 57", "React Native", "TypeScript", "React Navigation", "NativeWind", "Axios", "Jest"],
   },

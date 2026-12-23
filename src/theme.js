@@ -1,5 +1,5 @@
 const KEY = "tema";
-const COLORS = { claro: "#fafbfb", oscuro: "#14181a" };
+const COLORS = { claro: "#fafbfb", oscuro: "#101719" };
 
 function saved() {
   try {
