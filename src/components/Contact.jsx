@@ -26,7 +26,7 @@ function Contact() {
         </a>
         <div className="actions">
           <button type="button" className="btn" onClick={handleCopyEmail}>
-            {copied ? "Correo copiado" : "Copiar correo"}
+            <span className={copied ? "copied" : undefined}>{copied ? "Correo copiado" : "Copiar correo"}</span>
           </button>
           <span className="sr-only" role="status">
             {copied ? "Correo copiado al portapapeles" : ""}

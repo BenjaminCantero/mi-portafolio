@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
+import { observeSize, usePageMotion } from "./motion";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
@@ -11,15 +11,21 @@ import { applyTheme, saveTheme } from "./theme";
 
 const sectionIds = ["inicio", "proyectos", "certificaciones", "sobre-mi", "contacto"];
 
-function App({ initialTheme }) {
-  const [theme, setTheme] = useState(initialTheme);
+function App() {
+  usePageMotion();
   const [activeSection, setActiveSection] = useState("");
 
   const toggleTheme = () => {
-    const next = theme === "oscuro" ? "claro" : "oscuro";
-    applyTheme(next);
-    saveTheme(next);
-    setTheme(next);
+    const next = document.documentElement.dataset.theme === "oscuro" ? "claro" : "oscuro";
+    const update = () => {
+      applyTheme(next);
+      saveTheme(next);
+    };
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.startViewTransition(update);
+    } else {
+      update();
+    }
   };
 
   useEffect(() => {
@@ -31,32 +37,30 @@ function App({ initialTheme }) {
       setActiveSection(atEnd ? "contacto" : current?.id ?? "inicio");
     }
 
-    const observer = new ResizeObserver(updateSection);
-    sections.forEach((section) => observer.observe(section));
+    updateSection();
+    const stopObserving = observeSize(sections, updateSection);
     window.addEventListener("scroll", updateSection, { passive: true });
     window.addEventListener("resize", updateSection);
     return () => {
-      observer.disconnect();
+      stopObserving?.();
       window.removeEventListener("scroll", updateSection);
       window.removeEventListener("resize", updateSection);
     };
   }, []);
 
   return (
-    <LazyMotion features={domAnimation} strict>
-      <MotionConfig reducedMotion="user">
-        <a href="#contenido" className="skip-link">Saltar al contenido</a>
-        <Header theme={theme} onToggleTheme={toggleTheme} activeSection={activeSection} />
-        <main id="contenido" tabIndex={-1}>
-          <Hero />
-          <Projects />
-          <Certifications />
-          <About />
-          <Contact />
-        </main>
-        <Footer />
-      </MotionConfig>
-    </LazyMotion>
+    <>
+      <a href="#contenido" className="skip-link">Saltar al contenido</a>
+      <Header onToggleTheme={toggleTheme} activeSection={activeSection} />
+      <main id="contenido" tabIndex={-1}>
+        <Hero />
+        <Projects />
+        <Certifications />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
 

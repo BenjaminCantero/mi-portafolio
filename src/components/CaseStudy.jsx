@@ -1,4 +1,3 @@
-import { m as M } from "framer-motion";
 import Shot from "./Shot";
 import { Features, ProjectLinks, Stack } from "./ProjectParts";
 
@@ -14,15 +13,9 @@ function CaseStudy({ project }) {
       <div className={phone ? "stage stage-duo" : "stage"}>
         <Shot shot={desktop} className="screen" />
         {phone && (
-          <M.div
-            className="phone-slot"
-            initial={{ y: 14 }}
-            whileInView={{ y: 0 }}
-            transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
-            viewport={{ once: true, amount: 0.3 }}
-          >
+          <div className="phone-slot">
             <Shot shot={phone} className="handset" />
-          </M.div>
+          </div>
         )}
       </div>
       <div className="case-intro">

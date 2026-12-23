@@ -1,18 +1,7 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/archivo/wdth.css'
-import './styles/base.css'
-import './styles/projects.css'
-import './styles/sections.css'
+import { hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
-import { applyTheme, initialTheme } from './theme.js'
+import { applyTheme } from './theme.js'
 
-// Antes del primer render, para que no haya destello de tema.
-const theme = initialTheme()
-applyTheme(theme)
-
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App initialTheme={theme} />
-  </StrictMode>,
-)
+applyTheme(document.documentElement.dataset.theme || 'claro')
+hydrateRoot(document.getElementById('root'), <StrictMode><App /></StrictMode>)

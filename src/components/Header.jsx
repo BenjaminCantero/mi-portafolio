@@ -1,3 +1,6 @@
+import { useLayoutEffect, useRef } from "react";
+import { observeSize } from "../motion";
+
 const navItems = [
   { label: "Proyectos", id: "proyectos" },
   { label: "Certificaciones", id: "certificaciones" },
@@ -5,8 +8,21 @@ const navItems = [
   { label: "Contacto", id: "contacto" },
 ];
 
-function Header({ theme, onToggleTheme, activeSection }) {
-  const dark = theme === "oscuro";
+function Header({ onToggleTheme, activeSection }) {
+  const navRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const current = nav.querySelector("[aria-current]");
+    if (!current) return;
+    const position = () => {
+      nav.style.setProperty("--left", `${current.offsetLeft}px`);
+      nav.style.setProperty("--width", current.offsetWidth);
+    };
+    position();
+    return observeSize([nav, current], position);
+  }, [activeSection]);
+
   return (
     <header className="topbar">
       <div className="container topbar-inner">
@@ -17,7 +33,7 @@ function Header({ theme, onToggleTheme, activeSection }) {
         >
           Benjamín Cantero
         </a>
-        <nav aria-label="Principal" className="topnav">
+        <nav ref={navRef} aria-label="Principal" className="topnav">
           <ul>
             {navItems.map((item) => (
               <li key={item.id}>
@@ -36,7 +52,8 @@ function Header({ theme, onToggleTheme, activeSection }) {
             <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" />
             <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor" />
           </svg>
-          {dark ? "Modo claro" : "Modo oscuro"}
+          <span>Modo oscuro</span>
+          <span>Modo claro</span>
         </button>
       </div>
     </header>
