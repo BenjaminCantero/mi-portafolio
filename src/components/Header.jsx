@@ -14,7 +14,11 @@ function Header({ onToggleTheme, activeSection }) {
   useLayoutEffect(() => {
     const nav = navRef.current;
     const current = nav.querySelector("[aria-current]");
-    if (!current) return;
+    if (!current) {
+      // Oculto, el indicador no debe ensanchar la página al achicar la ventana.
+      nav.style.removeProperty("--left");
+      return;
+    }
     const position = () => {
       nav.style.setProperty("--left", `${current.offsetLeft}px`);
       nav.style.setProperty("--width", current.offsetWidth);
