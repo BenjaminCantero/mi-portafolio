@@ -20,6 +20,10 @@ import barberia800Avif from "../assets/capturas/barberia-portada-800.avif";
 import barberia800Webp from "../assets/capturas/barberia-portada-800.webp";
 import barberia1600Avif from "../assets/capturas/barberia-portada-1600.avif";
 import barberia1600Webp from "../assets/capturas/barberia-portada-1600.webp";
+import barberiaMovil320Avif from "../assets/capturas/barberia-movil-320.avif";
+import barberiaMovil320Webp from "../assets/capturas/barberia-movil-320.webp";
+import barberiaMovil640Avif from "../assets/capturas/barberia-movil-640.avif";
+import barberiaMovil640Webp from "../assets/capturas/barberia-movil-640.webp";
 import sfInicioAvif from "../assets/capturas/strongerfit-inicio-390.avif";
 import sfInicioWebp from "../assets/capturas/strongerfit-inicio-390.webp";
 import sfSesionAvif from "../assets/capturas/strongerfit-sesion-390.avif";
@@ -27,9 +31,8 @@ import sfSesionWebp from "../assets/capturas/strongerfit-sesion-390.webp";
 import sfProgresoAvif from "../assets/capturas/strongerfit-progreso-390.avif";
 import sfProgresoWebp from "../assets/capturas/strongerfit-progreso-390.webp";
 
-const FULL = "(min-width: 1240px) 900px, (min-width: 760px) 72vw, 84vw";
-const HALF = "(min-width: 1240px) 740px, (min-width: 960px) 60vw, 92vw";
-const PHONE = "(min-width: 760px) 220px, 26vw";
+const FULL = "(min-width: 1240px) 900px, (min-width: 760px) 72vw, 66vw";
+const PHONE = "(min-width: 760px) 220px, 18vw";
 
 // Con sitio publicado: van primero y como caso de estudio.
 export const live = [
@@ -82,7 +85,7 @@ export const live = [
       alt: "Catálogo de fullfragance.cl con filtros y perfumes disponibles en varias tiendas",
       width: 1600,
       height: 917,
-      sizes: HALF,
+      sizes: FULL,
       avif: `${ffEscritorio800Avif} 800w, ${ffEscritorio1600Avif} 1600w`,
       webp: `${ffEscritorio800Webp} 800w, ${ffEscritorio1600Webp} 1600w`,
       src: ffEscritorio800Webp,
@@ -113,13 +116,22 @@ export const live = [
       { href: "https://github.com/BenjaminCantero/BarberiaApp", label: "Ver código" },
     ],
     desktop: {
-      alt: "Portada del sitio de reservas de Dragon Studio",
+      alt: "Portada del sitio de reservas de Dragon Studio en modo oscuro",
       width: 1600,
-      height: 828,
-      sizes: HALF,
+      height: 917,
+      sizes: FULL,
       avif: `${barberia800Avif} 800w, ${barberia1600Avif} 1600w`,
       webp: `${barberia800Webp} 800w, ${barberia1600Webp} 1600w`,
       src: barberia800Webp,
+    },
+    phone: {
+      alt: "La misma portada en el teléfono, con los botones para reservar y ver servicios",
+      width: 640,
+      height: 1280,
+      sizes: PHONE,
+      avif: `${barberiaMovil320Avif} 320w, ${barberiaMovil640Avif} 640w`,
+      webp: `${barberiaMovil320Webp} 320w, ${barberiaMovil640Webp} 640w`,
+      src: barberiaMovil320Webp,
     },
     features: [
       ["Reservas", "Disponibilidad en tiempo real, reserva sin cuenta y recordatorios por correo."],
@@ -183,6 +195,22 @@ export const others = [
       ["Logros", "Rachas, puntos por sesión y medallas que ayudan a mantener la constancia."],
     ],
     stack: ["Flutter", "Dart", "Node.js", "TypeScript", "API REST", "JWT"],
+  },
+  {
+    id: "promapp",
+    name: "PromApp",
+    kind: "App móvil",
+    color: "#2f7f8f",
+    lead: "Calculadora de promedios para estudiantes: lleva las notas de cada ramo y calcula cuánto falta para llegar a la nota que buscas.",
+    links: [{ href: "https://github.com/BenjaminCantero/PromApp", label: "Ver código" }],
+    features: [
+      ["Cálculo de notas", "Promedio ponderado en escala de 1,0 a 7,0 y nota necesaria en lo que queda por rendir o en el examen. Cada ramo define el peso del examen y su nota de eximición."],
+      ["Lógica aislada y con tests", "Los cálculos son funciones puras, separadas de la interfaz. Hay tests de cálculo, simulador, flujo de ramos y guardado."],
+      ["Datos en el teléfono", "Las notas se guardan en SQLite, sin cuentas ni envío de datos. El respaldo se exporta e importa en JSON."],
+      ["Arquitectura", "Código dividido por funcionalidad, con capas de dominio, datos, aplicación y presentación. Riverpod maneja el estado y go_router, la navegación."],
+      ["API en el repositorio", "Backend en NestJS con Prisma, PostgreSQL y JWT. La versión actual de la app no lo usa: trabaja solo con datos locales."],
+    ],
+    stack: ["Flutter", "Dart", "Riverpod", "go_router", "SQLite", "fl_chart"],
   },
   {
     id: "drones",

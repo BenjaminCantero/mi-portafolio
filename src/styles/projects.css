@@ -5,10 +5,7 @@
 .screen { border: 1px solid var(--bezel); border-bottom: 0; border-radius: 6px 6px 0 0; }
 .handset { border: clamp(2px, 0.35vw, 5px) solid var(--bezel); border-bottom: 0; border-radius: clamp(10px, 1.5vw, 20px) clamp(10px, 1.5vw, 20px) 0 0; }
 
-.stage-duo { display: grid; align-items: end; }
-.stage-duo > * { grid-area: 1 / 1; }
-.stage-duo .screen { width: 90%; }
-.phone-slot { width: 26%; justify-self: end; }
+.stage-duo { display: grid; grid-template-columns: minmax(0, 1fr) 20%; gap: clamp(10px, 3vw, 44px); align-items: end; }
 
 /* Casos de estudio */
 .case { display: grid; gap: 28px; margin-top: clamp(72px, 9vw, 128px); }
@@ -26,19 +23,13 @@ h2 + .case { margin-top: clamp(28px, 3.5vw, 44px); }
 .stack li:not(:last-child)::after { content: ","; margin-right: 0.35em; }
 
 @media (min-width: 760px) {
-  .case-lead .features { grid-template-columns: 1fr 1fr; }
-  .case-lead .stage-duo { grid-template-columns: minmax(0, 1fr) 20%; gap: clamp(20px, 3vw, 44px); }
-  .case-lead .stage-duo .screen, .case-lead .phone-slot { width: 100%; }
-  .case-lead .phone-slot { grid-column: 2; }
+  .case .features { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 960px) {
   .case { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; }
-  .case-lead .stage { grid-column: 1 / -1; }
-  .case-lead .case-intro { grid-column: 1 / span 5; }
-  .case-lead .case-detail { grid-column: 6 / -1; }
-  .case:not(.case-lead) { grid-template-rows: auto 1fr; row-gap: 24px; }
-  .case:not(.case-lead) .stage { grid-column: 1 / span 8; grid-row: 1 / span 2; align-self: start; padding: 40px 40px 0; }
-  .case:not(.case-lead) :is(.case-intro, .case-detail) { grid-column: 9 / -1; }
+  .case .stage { grid-column: 1 / -1; }
+  .case .case-intro { grid-column: 1 / span 5; }
+  .case .case-detail { grid-column: 6 / -1; }
 }
 
 /* Otros proyectos: listado con detalle desplegable */

@@ -2,12 +2,12 @@ import { m as M } from "framer-motion";
 import Shot from "./Shot";
 import { Features, ProjectLinks, Stack } from "./ProjectParts";
 
-function CaseStudy({ project, lead = false }) {
+function CaseStudy({ project }) {
   const { id, name, kind, color, credit, links, desktop, phone, features, stack } = project;
   return (
     <article
       id={id}
-      className={lead ? "case case-lead" : "case"}
+      className="case"
       style={{ "--accent-project": color }}
       aria-labelledby={`t-${id}`}
     >
