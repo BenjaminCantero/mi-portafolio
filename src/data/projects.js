@@ -1,13 +1,13 @@
 // Contenido de los proyectos. `color` es el acento de cada uno: solo se usa en
 // el filete de la captura y en la marca del listado, nunca detrás de texto.
-import tkEscritorio800Avif from "../assets/capturas/totalkids-ficha-800.avif";
-import tkEscritorio800Webp from "../assets/capturas/totalkids-ficha-800.webp";
-import tkEscritorio1600Avif from "../assets/capturas/totalkids-ficha-1600.avif";
-import tkEscritorio1600Webp from "../assets/capturas/totalkids-ficha-1600.webp";
+import tkEscritorio800Avif from "../assets/capturas/totalkids-portada-800.avif";
+import tkEscritorio800Webp from "../assets/capturas/totalkids-portada-800.webp";
+import tkEscritorio1600Avif from "../assets/capturas/totalkids-portada-1600.avif";
+import tkEscritorio1600Webp from "../assets/capturas/totalkids-portada-1600.webp";
 import tkMovil320Avif from "../assets/capturas/totalkids-movil-320.avif";
 import tkMovil320Webp from "../assets/capturas/totalkids-movil-320.webp";
-import tkMovil640Avif from "../assets/capturas/totalkids-movil-640.avif";
-import tkMovil640Webp from "../assets/capturas/totalkids-movil-640.webp";
+import tkMovil405Avif from "../assets/capturas/totalkids-movil-405.avif";
+import tkMovil405Webp from "../assets/capturas/totalkids-movil-405.webp";
 import ffEscritorio800Avif from "../assets/capturas/fullfragance-catalogo-800.avif";
 import ffEscritorio800Webp from "../assets/capturas/fullfragance-catalogo-800.webp";
 import ffEscritorio1600Avif from "../assets/capturas/fullfragance-catalogo-1600.avif";
@@ -58,7 +58,7 @@ export const live = [
     credit: "Equipo de 3",
     links: [{ href: "https://totalkids.cl", label: "Visitar totalkids.cl" }],
     desktop: {
-      alt: "Ficha de producto en totalkids.cl: foto de un túnel de madera, precio de oferta y disponibilidad a pedido",
+      alt: "Portada de Totalkids con el titular «Regalos que se quedan para crecer» y una ilustración navideña junto a un árbol y regalos",
       width: 1600,
       height: 917,
       sizes: FULL,
@@ -67,12 +67,12 @@ export const live = [
       src: tkEscritorio800Webp,
     },
     phone: {
-      alt: "La misma ficha de producto vista en el teléfono",
-      width: 640,
-      height: 1280,
+      alt: "Portada móvil de Totalkids con las categorías, el titular de Navidad y el botón «Ver regalos»",
+      width: 405,
+      height: 810,
       sizes: PHONE,
-      avif: `${tkMovil320Avif} 320w, ${tkMovil640Avif} 640w`,
-      webp: `${tkMovil320Webp} 320w, ${tkMovil640Webp} 640w`,
+      avif: `${tkMovil320Avif} 320w, ${tkMovil405Avif} 405w`,
+      webp: `${tkMovil320Webp} 320w, ${tkMovil405Webp} 405w`,
       src: tkMovil320Webp,
     },
     features: [
