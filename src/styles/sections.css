@@ -81,5 +81,27 @@
 .facts dd { font-weight: 550; }
 @media (min-width: 620px) { .facts div { grid-template-columns: 190px 1fr; } }
 
+.skills { margin-top: clamp(40px, 5vw, 72px); }
+.skill-groups { display: grid; gap: 24px; }
+.skills h3 { margin-bottom: 10px; font-size: var(--fs-m); font-stretch: 100%; letter-spacing: 0; }
+.skills ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.skills li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: color-mix(in srgb, var(--stage) 60%, var(--page));
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: var(--fs-s);
+  font-weight: 500;
+}
+:root[data-theme="oscuro"] .skills img:is(
+  [src$="/nextjs.svg"], [src$="/express.svg"],
+  [src$="/ansible.svg"], [src$="/vercel.svg"], [src$="/render.svg"], [src$="/linux.svg"]
+) { filter: invert(1); }
+:root[data-theme="oscuro"] .skills img[src$="/prisma.svg"] { filter: brightness(0) invert(1); }
+:root[data-theme="oscuro"] .skills img:is([src$="/mysql.svg"], [src$="/java.svg"]) { filter: brightness(1.8); }
+
 .contact-email { display: block; padding-block: 4px; width: fit-content; margin-block: 16px 24px; font-size: clamp(1.375rem, 3.4vw, 2.25rem); font-weight: 600; font-stretch: 104%; line-height: 1.25; letter-spacing: -0.015em; }
 .contact .btn { min-width: 164px; }

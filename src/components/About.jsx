@@ -5,11 +5,45 @@ const facts = [
   ["Ubicación", "Chile, disponible en remoto o presencial"],
 ];
 
-const stack = [
-  ["Frontend", ["React", "Next.js", "TypeScript", "Flutter"]],
-  ["Backend", ["Node.js", "Express", "Python", "FastAPI", "Java"]],
-  ["Datos y herramientas", ["PostgreSQL", "MySQL", "Prisma", "Git", "Linux"]],
+const skills = [
+  ["Lenguajes", ["Python", "Java", "JavaScript", "TypeScript"]],
+  ["Frameworks y librerías", ["React", "Next.js", "Node.js", "Express", "FastAPI", "Flutter"]],
+  ["Bases de datos y ORM", ["PostgreSQL", "MySQL", "MongoDB", "Prisma"]],
+  ["DevOps y nube", ["Terraform", "Ansible", "Vercel", "Render", "Linux"]],
+  ["Herramientas", ["Git", "Jira"]],
 ];
+
+function Skills() {
+  return (
+    <div className="container split skills">
+      <h2>Habilidades</h2>
+      <div className="skill-groups">
+        {skills.map(([category, items]) => (
+          <div key={category}>
+            <h3>{category}</h3>
+            <ul>
+              {items.map((name) => {
+                const icon = name.toLowerCase().replace(".", "");
+                return (
+                  <li key={name}>
+                    <img
+                      src={`${import.meta.env.BASE_URL}tecnologias/${icon}.svg`}
+                      width="22"
+                      height="22"
+                      loading="lazy"
+                      alt=""
+                    />
+                    {name}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function About() {
   return (
@@ -26,7 +60,7 @@ function About() {
             el código sea fácil de entender y mantener.
           </p>
           <dl className="facts">
-            {[...facts, ...stack.map(([label, items]) => [label, items.join(", ")])].map(([label, text]) => (
+            {facts.map(([label, text]) => (
               <div key={label}>
                 <dt>{label}</dt>
                 <dd>{text}</dd>
@@ -35,6 +69,7 @@ function About() {
           </dl>
         </div>
       </div>
+      <Skills />
     </section>
   );
 }
